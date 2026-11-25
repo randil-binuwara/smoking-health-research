@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Statistician Dashboard — Smoking Research{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Statistician Dashboard</h1>
+</div>
+
+<div class="stats-row">
+    <div class="stat-card">
+        <span class="stat-num">{{ total_patients }}</span>
+        <span class="stat-label">Total Patients</span>
+    </div>
+    <div class="stat-card accent">
+        <span class="stat-num">{{ total_diseases }}</span>
+        <span class="stat-label">Total Disease Records</span>
+    </div>
+</div>
+
+<section class="card">
+    <h2>Download Anonymous Data</h2>
+    <p class="text-muted">
+        All files are anonymous. They contain <strong>no names</strong>, 
+        <strong>no full dates of birth</strong> (birth year only), and 
+        <strong>no doctor identity</strong>.
+        Files open in Excel or Python (pandas).
+    </p>
+
+    <div class="download-grid">
+        <div class="download-card">
+            <h3>📄 Patients CSV</h3>
+            <p>Patient ID, birth year, sex, smoking start year, age, years smoked, BMI.</p>
+            <a href="/statistician/download/patients.csv"
+               class="btn" id="download-patients">Download patients.csv</a>
+        </div>
+        <div class="download-card">
+            <h3>📄 Diseases CSV</h3>
+            <p>Patient ID, disease name, year diagnosed, cancer flag, age at diagnosis, years smoked before diagnosis.</p>
+            <a href="/statistician/download/diseases.csv"
+               class="btn" id="download-diseases">Download diseases.csv</a>
+        </div>
+        <div class="download-card">
+            <h3>📄 Extra Answers CSV</h3>
+            <p>Patient ID, extra question text, and the patient's answer.</p>
+            <a href="/statistician/download/extra_answers.csv"
+               class="btn" id="download-extra">Download extra_answers.csv</a>
+        </div>
+    </div>
+
+    <div class="notice notice-warning mt-2">
+        ⚠️ These files contain research data. Please store them securely and handle them
+        according to your ethics approval and Sri Lanka's Personal Data Protection Act.
+    </div>
+</section>
+{% endblock %}

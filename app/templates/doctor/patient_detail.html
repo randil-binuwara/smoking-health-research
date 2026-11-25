@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block title %}{{ patient.patient_id }} — Patient Detail{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Patient <code>{{ patient.patient_id }}</code></h1>
+    <a href="/doctor/" class="btn btn-outline">← Dashboard</a>
+</div>
+
+<!-- Computed stats banner -->
+<div class="stats-row">
+    <div class="stat-card">
+        <span class="stat-num">{{ patient.age }}</span>
+        <span class="stat-label">Age (years)</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-num">{{ patient.years_smoked }}</span>
+        <span class="stat-label">Years Smoked</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-num">{{ patient.bmi if patient.bmi else "—" }}</span>
+        <span class="stat-label">BMI</span>
+    </div>
+</div>
+
+<!-- Patient info -->
+<section class="card">
+    <h2>Patient Information</h2>
+    <dl class="detail-list">
+        {% if patient.name %}
+        <dt>Name</dt><dd>{{ patient.name }}</dd>
+        {% endif %}
+        <dt>Patient ID</dt><dd><code>{{ patient.patient_id }}</code></dd>
+        <dt>Date of Birth</dt><dd>{{ patient.birthday }}</dd>
+        <dt>Smoking Start Year</dt><dd>{{ patient.smoking_start_year }}</dd>
+        {% if patient.sex %}
+        <dt>Sex</dt><dd>{{ patient.sex }}</dd>
+        {% endif %}
+        {% if patient.cigarette_type %}
+        <dt>Cigarette Type</dt><dd>{{ patient.cigarette_type }}</dd>
+        {% endif %}
+        {% if patient.height_cm %}
+        <dt>Height</dt><dd>{{ patient.height_cm }} cm</dd>
+        {% endif %}
+        {% if patient.weight_kg %}
+        <dt>Weight</dt><dd>{{ patient.weight_kg }} kg</dd>
+        {% endif %}
+        <dt>Record Entered</dt><dd>{{ patient.entered_at.strftime('%Y-%m-%d %H:%M') }}</dd>
+    </dl>
+</section>
+
+<!-- Diseases -->
+<section class="card">
+    <h2>Diseases / Diagnoses</h2>
+
+    {% if patient.diseases %}
+    <table class="data-table" id="diseases-table">
+        <thead>
+            <tr>
+                <th>Disease</th>
+                <th>Year Diagnosed</th>
+                <th>Age at Diagnosis</th>
+                <th>Years Smoked Before</th>
+                <th>Cancer?</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for d in patient.diseases %}
+            <tr>
+                <td>{{ d.disease_name }}</td>
+                <td>{{ d.diagnosis_year }}</td>
+                <td>{{ d.age_at_diagnosis(patient.birthday) }}</td>
+                <td>{{ d.years_smoked_before_diagnosis(patient.smoking_start_year) }}</td>
+                <td>{% if d.is_cancer %}<span class="badge badge-red">Cancer</span>{% else %}No{% endif %}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="text-muted">No diseases recorded yet.</p>
+    {% endif %}
+
+    <!-- Add disease form -->
+    <details class="add-form-toggle" id="add-disease-section">
+        <summary class="btn btn-sm btn-outline" id="toggle-disease-form">+ Add Disease / Diagnosis</summary>
+        <form method="post" action="/doctor/patient/{{ patient.patient_id }}/add-disease"
+              class="inline-form" id="add-disease-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="disease_name">Disease Name <span class="required">*</span></label>
+                    <input type="text" id="disease_name" name="disease_name" required
+                           list="common-diseases" placeholder="Start typing…">
+                    <datalist id="common-diseases">
+                        <option value="Lung cancer">
+                        <option value="Throat cancer">
+                        <option value="Mouth cancer">
+                        <option value="Bladder cancer">
+                        <option value="Oesophageal cancer">
+                        <option value="Chronic obstructive pulmonary disease (COPD)">
+                        <option value="Emphysema">
+                        <option value="Chronic bronchitis">
+                        <option value="Coronary artery disease">
+                        <option value="Stroke">
+                        <option value="Peripheral vascular disease">
+                        <option value="Type 2 diabetes">
+                        <option value="Hypertension">
+                    </datalist>
+                </div>
+                <div class="form-group">
+                    <label for="diagnosis_year">Year Diagnosed <span class="required">*</span></label>
+                    <input type="number" id="diagnosis_year" name="diagnosis_year"
+                           min="{{ patient.birthday.year }}" max="{{ now_year }}"
+                           required placeholder="e.g. 2022">
+                </div>
+                <div class="form-group form-group-check">
+                    <label>
+                        <input type="checkbox" name="is_cancer" id="is_cancer" value="true">
+                        This is a cancer
+                    </label>
+                </div>
+            </div>
+            <button type="submit" class="btn" id="save-disease-btn">Save Disease</button>
+        </form>
+    </details>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById('diagnosis_year').max = new Date().getFullYear();
+</script>
+{% endblock %}

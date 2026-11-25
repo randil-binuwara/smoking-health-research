@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Doctor Dashboard — Smoking Research{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Welcome, Dr. {{ user.username }}</h1>
+    <div class="header-actions">
+        <a href="/doctor/add-patient" class="btn" id="add-patient-btn">+ Add New Patient</a>
+        <a href="/doctor/search" class="btn btn-outline" id="search-btn">🔍 Search Patients</a>
+    </div>
+</div>
+
+<section class="card">
+    <h2>Your Recent Patients</h2>
+    {% if patients %}
+    <table class="data-table" id="patients-table">
+        <thead>
+            <tr>
+                <th>Patient ID</th>
+                <th>Age</th>
+                <th>Years Smoked</th>
+                <th>BMI</th>
+                <th>Diseases</th>
+                <th>Entered</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in patients %}
+            <tr>
+                <td><code>{{ p.patient_id }}</code></td>
+                <td>{{ p.age }}</td>
+                <td>{{ p.years_smoked }}</td>
+                <td>{{ p.bmi if p.bmi else "—" }}</td>
+                <td>{{ p.diseases | length }}</td>
+                <td>{{ p.entered_at.strftime('%Y-%m-%d') }}</td>
+                <td><a href="/doctor/patient/{{ p.patient_id }}" class="btn btn-sm">View</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="text-muted">No patients yet. <a href="/doctor/add-patient">Add your first patient →</a></p>
+    {% endif %}
+</section>
+{% endblock %}

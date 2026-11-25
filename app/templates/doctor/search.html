@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Search Patients — Doctor{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Search Patients</h1>
+    <a href="/doctor/" class="btn btn-outline">← Dashboard</a>
+</div>
+
+<section class="card">
+    <form method="get" action="/doctor/search" id="search-form">
+        <div class="form-row">
+            <div class="form-group" style="flex:1">
+                <label for="q">Search by Patient ID or Name</label>
+                <input type="text" id="q" name="q" value="{{ query }}"
+                       placeholder="PT-72ZFFSQM or patient name…" autofocus>
+            </div>
+            <div class="form-group" style="align-self:flex-end">
+                <button type="submit" class="btn" id="search-submit">Search</button>
+            </div>
+        </div>
+    </form>
+
+    {% if query %}
+        {% if results %}
+        <table class="data-table" id="search-results-table">
+            <thead>
+                <tr>
+                    <th>Patient ID</th>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Years Smoked</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in results %}
+                <tr>
+                    <td><code>{{ p.patient_id }}</code></td>
+                    <td>{{ p.name if p.name else "—" }}</td>
+                    <td>{{ p.age }}</td>
+                    <td>{{ p.years_smoked }}</td>
+                    <td><a href="/doctor/patient/{{ p.patient_id }}" class="btn btn-sm">View</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="text-muted">No patients found matching "<strong>{{ query }}</strong>".</p>
+        {% endif %}
+    {% endif %}
+</section>
+{% endblock %}

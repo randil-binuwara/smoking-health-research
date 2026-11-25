@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard — Smoking Research{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Admin Dashboard</h1>
+    <div class="header-actions">
+        <a href="/admin/accounts/new" class="btn" id="create-account-btn">+ Create Account</a>
+        <a href="/admin/questions" class="btn btn-outline" id="manage-questions-btn">📋 Manage Questions</a>
+    </div>
+</div>
+
+<section class="card">
+    <h2>All User Accounts</h2>
+    <table class="data-table" id="accounts-table">
+        <thead>
+            <tr>
+                <th>Username</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Created</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for u in users %}
+            <tr>
+                <td>{{ u.username }}</td>
+                <td><span class="badge badge-{{ u.role.value }}">{{ u.role.value | capitalize }}</span></td>
+                <td>
+                    {% if u.is_active %}
+                        <span class="badge badge-green">Active</span>
+                    {% else %}
+                        <span class="badge badge-red">Blocked</span>
+                    {% endif %}
+                </td>
+                <td>{{ u.created_at.strftime('%Y-%m-%d') }}</td>
+                <td>
+                    {% if u.id != user.id %}
+                    <form method="post" action="/admin/accounts/{{ u.id }}/toggle-block"
+                          style="display:inline"
+                          onsubmit="return confirm('Are you sure you want to {{ 'block' if u.is_active else 'unblock' }} this account?')">
+                        <button type="submit" class="btn btn-sm btn-{{ 'danger' if u.is_active else 'outline' }}"
+                                id="toggle-{{ u.id }}">
+                            {{ 'Block' if u.is_active else 'Unblock' }}
+                        </button>
+                    </form>
+                    {% else %}
+                        <span class="text-muted">You</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

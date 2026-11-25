@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Smoking & Health Research{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}A research system studying the relationship between smoking history and disease.{% endblock %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <nav class="navbar">
+        <a class="nav-brand" href="/">🫁 Smoking Research</a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            {% if request.cookies.get("access_token") %}
+                <a href="/auth/logout" class="btn btn-sm btn-outline">Logout</a>
+            {% else %}
+                <a href="/auth/login" class="btn btn-sm">Staff Login</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <p>Smoking &amp; Health Research System &mdash; For research use only.</p>
+        <p class="disclaimer">This site shows statistical associations only. It does not provide medical advice
+           and does not prove that smoking caused any individual's disease.</p>
+    </footer>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

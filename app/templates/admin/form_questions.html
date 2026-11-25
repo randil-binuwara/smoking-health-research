@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Manage Form Questions — Admin{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Manage Extra Questions</h1>
+    <a href="/admin/" class="btn btn-outline">← Dashboard</a>
+</div>
+
+<section class="card">
+    <h2>Add a New Question</h2>
+    <form method="post" action="/admin/questions/add" id="add-question-form">
+        <div class="form-row">
+            <div class="form-group" style="flex:2">
+                <label for="question_text">Question Text <span class="required">*</span></label>
+                <input type="text" id="question_text" name="question_text" required
+                       placeholder="e.g. Does the patient live in a rural area?">
+            </div>
+            <div class="form-group">
+                <label for="answer_type">Answer Type <span class="required">*</span></label>
+                <select id="answer_type" name="answer_type" required>
+                    <option value="text">Text</option>
+                    <option value="number">Number</option>
+                    <option value="yesno">Yes / No</option>
+                </select>
+            </div>
+            <div class="form-group form-group-check" style="align-self:flex-end">
+                <label>
+                    <input type="checkbox" name="is_required" value="true">
+                    Required question
+                </label>
+            </div>
+        </div>
+        <button type="submit" class="btn" id="add-question-btn">Add Question</button>
+    </form>
+</section>
+
+<section class="card">
+    <h2>Existing Questions</h2>
+    {% if questions %}
+    <table class="data-table" id="questions-table">
+        <thead>
+            <tr>
+                <th>Question</th>
+                <th>Type</th>
+                <th>Required?</th>
+                <th>Visible?</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for q in questions %}
+            <tr>
+                <td>{{ q.question_text }}</td>
+                <td>{{ q.answer_type.value }}</td>
+                <td>
+                    <form method="post" action="/admin/questions/{{ q.id }}/toggle-required" style="display:inline">
+                        <button type="submit" class="btn btn-sm btn-{{ 'green' if q.is_required else 'outline' }}"
+                                id="req-{{ q.id }}">
+                            {{ 'Required' if q.is_required else 'Optional' }}
+                        </button>
+                    </form>
+                </td>
+                <td>
+                    <form method="post" action="/admin/questions/{{ q.id }}/toggle-visible" style="display:inline">
+                        <button type="submit" class="btn btn-sm btn-{{ 'green' if q.is_visible else 'outline' }}"
+                                id="vis-{{ q.id }}">
+                            {{ 'Shown' if q.is_visible else 'Hidden' }}
+                        </button>
+                    </form>
+                </td>
+                <td><span class="text-muted">Added {{ q.created_at.strftime('%Y-%m-%d') }}</span></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="text-muted">No extra questions yet. Add one above.</p>
+    {% endif %}
+</section>
+{% endblock %}

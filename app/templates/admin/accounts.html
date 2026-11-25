@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Create Account — Admin{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Create New Account</h1>
+    <a href="/admin/" class="btn btn-outline">← Back to Dashboard</a>
+</div>
+
+{% if error %}
+<div class="notice notice-error">{{ error }}</div>
+{% endif %}
+
+<section class="card">
+    <form method="post" action="/admin/accounts/new" id="create-account-form">
+        <div class="form-group">
+            <label for="username">Username <span class="required">*</span></label>
+            <input type="text" id="username" name="username" required
+                   placeholder="e.g. dr_perera">
+        </div>
+        <div class="form-group">
+            <label for="password">Temporary Password <span class="required">*</span></label>
+            <input type="password" id="password" name="password" required
+                   placeholder="Set a strong password">
+            <small>The user should change this on first login.</small>
+        </div>
+        <div class="form-group">
+            <label for="role">Role <span class="required">*</span></label>
+            <select id="role" name="role" required>
+                <option value="">— Select role —</option>
+                <option value="doctor">Doctor</option>
+                <option value="statistician">Statistician</option>
+                <option value="admin">Admin</option>
+            </select>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn" id="create-account-submit">Create Account</button>
+            <a href="/admin/" class="btn btn-outline">Cancel</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

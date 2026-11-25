@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Home — Smoking & Health Research{% endblock %}
+{% block meta_description %}Learn about our smoking and health research project, see aggregate statistics and graphs.{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Smoking &amp; Health Research</h1>
+    <p class="hero-sub">Understanding the relationship between smoking history and disease through anonymous patient data.</p>
+</section>
+
+<!-- Totals cards -->
+<div class="stats-row">
+    <div class="stat-card">
+        <span class="stat-num">{{ total_patients | default(0) }}</span>
+        <span class="stat-label">Patients Recorded</span>
+    </div>
+    <div class="stat-card accent">
+        <span class="stat-num">{{ total_cancer | default(0) }}</span>
+        <span class="stat-label">Cancer Cases Recorded</span>
+    </div>
+</div>
+
+<!-- How it works -->
+<section class="card how-it-works">
+    <h2>How This Research Works</h2>
+    <ol>
+        <li><strong>Data collection:</strong> Doctors enter each patient's smoking history and known diseases into the secure database.</li>
+        <li><strong>Anonymisation:</strong> All patient names and personal details are removed before any analysis.</li>
+        <li><strong>Statistical analysis:</strong> Statisticians study patterns — such as the average age cancer appears after different lengths of smoking.</li>
+        <li><strong>Public results:</strong> Only combined, anonymous summaries are shown here. No individual can be identified.</li>
+        <li><strong>Purpose:</strong> The goal is to understand associations, not to give advice to individuals.</li>
+    </ol>
+    <div class="notice notice-warning">
+        ⚠️ <strong>Important notice:</strong> The graphs on this page show statistical <em>associations</em> in anonymous research data.
+        They do <strong>not</strong> prove that smoking caused any specific person's disease,
+        and this website is <strong>not</strong> medical advice.
+        Please consult a qualified doctor for health guidance.
+    </div>
+</section>
+
+<!-- Graphs section -->
+<section class="card" id="graphs">
+    <h2>Research Graphs</h2>
+    <p class="text-muted">Graphs refresh automatically every 5 minutes. Groups with fewer than 5 cases are hidden to protect privacy.</p>
+
+    <div class="chart-grid">
+        <div class="chart-box">
+            <h3>Average Age at Cancer Diagnosis by Years Smoked</h3>
+            <canvas id="cancerAgeChart"></canvas>
+            <p class="chart-note">Only cancers diagnosed after smoking started are included.</p>
+        </div>
+        <div class="chart-box">
+            <h3>Top 10 Most Common Diseases</h3>
+            <canvas id="topDiseasesChart"></canvas>
+        </div>
+    </div>
+</section>
+
+<div class="staff-link-row">
+    <a href="/auth/login" class="btn btn-outline">Staff Login →</a>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<script src="/static/js/charts.js"></script>
+{% endblock %}

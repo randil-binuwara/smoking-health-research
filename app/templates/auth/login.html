@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Staff Login — Smoking & Health Research{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <h1>Staff Login</h1>
+        <p class="text-muted">Enter your username and password to access your dashboard.</p>
+
+        {% if error %}
+        <div class="notice notice-error">{{ error }}</div>
+        {% endif %}
+
+        <form method="post" action="/auth/login" id="login-form">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" required
+                       autocomplete="username" placeholder="Your username">
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required
+                       autocomplete="current-password" placeholder="Your password">
+            </div>
+            <button type="submit" class="btn btn-full">Log In</button>
+        </form>
+
+        <p class="text-muted text-center mt-2">
+            <a href="/">← Back to public site</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
