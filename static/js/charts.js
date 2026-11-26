@@ -6,10 +6,12 @@
 
 const REFRESH_MS = 5 * 60 * 1000;   // 5 minutes
 
-// Chart.js global defaults for dark mode
-Chart.defaults.color = "#8b8fa8";
-Chart.defaults.borderColor = "#2d3058";
+// Chart.js global defaults for dark theme (#000 ground · teal accent · risk orange)
+Chart.defaults.color = "#8b97a0";
+Chart.defaults.borderColor = "#1c2227";
 Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
+
+const PALETTE = ["#2dd4bf", "#ff6a2b", "#60a5fa", "#a78bfa", "#facc15"];
 
 let cancerChart = null;
 let diseasesChart = null;
@@ -30,15 +32,10 @@ async function fetchAndRender() {
 }
 
 function renderCancerChart(buckets) {
-  const labels = Object.keys(buckets);
-  const values = labels.map(k => buckets[k]);        // null = hidden
-  const displayValues = values.map(v => v === null ? 0 : v);
-  const colors = labels.map((_, i) => [
-    "rgba(108, 99, 255, 0.85)",
-    "rgba(255, 101, 132, 0.85)",
-    "rgba(67, 217, 173, 0.85)",
-    "rgba(255, 190, 118, 0.85)",
-  ][i % 4]);
+  const labels = Object.keys(buckets || {});
+  const values = labels.map((k) => buckets[k]);        // null = hidden
+  const displayValues = values.map((v) => (v === null ? 0 : v));
+  const colors = labels.map((_, i) => PALETTE[i % PALETTE.length]);
 
   const ctx = document.getElementById("cancerAgeChart");
   if (!ctx) return;
@@ -48,7 +45,7 @@ function renderCancerChart(buckets) {
   cancerChart = new Chart(ctx, {
     type: "bar",
     data: {
-      labels: labels.map(l => `${l} yrs smoked`),
+      labels: labels.map((l) => `${l} yrs smoked`),
       datasets: [{
         label: "Avg age at cancer diagnosis",
         data: displayValues,
@@ -63,8 +60,8 @@ function renderCancerChart(buckets) {
         legend: { display: false },
         tooltip: {
           callbacks: {
-            label: (ctx) => {
-              const raw = values[ctx.dataIndex];
+            label: (tooltipCtx) => {
+              const raw = values[tooltipCtx.dataIndex];
               if (raw === null) return "Hidden (< 5 cases)";
               return `Avg age: ${raw} years`;
             },
@@ -76,7 +73,7 @@ function renderCancerChart(buckets) {
           beginAtZero: false,
           min: 30,
           title: { display: true, text: "Average age at diagnosis (years)" },
-          grid: { color: "rgba(45,48,88,0.6)" },
+          grid: { color: "rgba(28, 34, 39, 0.85)" },
         },
         x: {
           title: { display: true, text: "Years smoked before diagnosis" },
@@ -88,8 +85,9 @@ function renderCancerChart(buckets) {
 }
 
 function renderTopDiseasesChart(topDiseases) {
-  const labels = Object.keys(topDiseases);
-  const values = Object.values(topDiseases);
+  const labels = Object.keys(topDiseases || {});
+  const values = Object.values(topDiseases || {});
+  const colors = labels.map((_, i) => PALETTE[i % PALETTE.length]);
 
   const ctx = document.getElementById("topDiseasesChart");
   if (!ctx) return;
@@ -103,7 +101,7 @@ function renderTopDiseasesChart(topDiseases) {
       datasets: [{
         label: "Number of cases",
         data: values,
-        backgroundColor: "rgba(108, 99, 255, 0.75)",
+        backgroundColor: colors,
         borderRadius: 6,
         borderSkipped: false,
       }],
@@ -115,14 +113,14 @@ function renderTopDiseasesChart(topDiseases) {
         legend: { display: false },
         tooltip: {
           callbacks: {
-            label: ctx => ` ${ctx.raw} cases recorded`,
+            label: (tooltipCtx) => ` ${tooltipCtx.raw} cases recorded`,
           },
         },
       },
       scales: {
         x: {
           title: { display: true, text: "Number of patients" },
-          grid: { color: "rgba(45,48,88,0.6)" },
+          grid: { color: "rgba(28, 34, 39, 0.85)" },
         },
         y: { grid: { display: false } },
       },
