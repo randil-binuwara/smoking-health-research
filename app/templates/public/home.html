@@ -3,25 +3,9 @@
 {% block meta_description %}Learn about our smoking and health research project, see aggregate anonymous statistics and live graphs.{% endblock %}
 
 {% block content %}
-<!-- SLIoT-Inspired Hero Stage with Rotating Orbital Rings -->
-<section class="hero-stage">
-    <div class="hero-orbit-bg" aria-hidden="true">
-        <svg viewBox="0 0 500 500" fill="none" class="hero-orbit-svg">
-            <circle cx="250" cy="250" r="235" stroke="#3a8f97" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="4 10" class="orbit-spin-slow"/>
-            <circle cx="250" cy="250" r="195" stroke="#85fff0" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="36 16 8 16" class="orbit-spin-reverse"/>
-            <circle cx="250" cy="250" r="150" stroke="#73dabe" stroke-opacity="0.22" stroke-width="1"/>
-            <circle cx="250" cy="250" r="105" stroke="#0b5a6d" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="3 6" class="orbit-spin-slow"/>
-            <line x1="250" y1="8" x2="250" y2="30" stroke="#85fff0" stroke-opacity="0.55" stroke-width="1.5"/>
-            <line x1="250" y1="470" x2="250" y2="492" stroke="#85fff0" stroke-opacity="0.55" stroke-width="1.5"/>
-            <line x1="8" y1="250" x2="30" y2="250" stroke="#85fff0" stroke-opacity="0.55" stroke-width="1.5"/>
-            <line x1="470" y1="250" x2="492" y2="250" stroke="#85fff0" stroke-opacity="0.55" stroke-width="1.5"/>
-            <circle cx="250" cy="55" r="3.5" fill="#85fff0" class="orbit-pulse"/>
-            <circle cx="445" cy="250" r="3" fill="#73dabe"/>
-            <circle cx="55" cy="250" r="3" fill="#73dabe"/>
-        </svg>
-    </div>
-
-    <div class="hero-content">
+<!-- Hero Stage with Glowing Human Lungs "Planet" Centerpiece -->
+<section class="hero-stage hero-split">
+    <div class="hero-content hero-left">
         <div class="hero-pill">
             <span class="hero-pill-dot" aria-hidden="true"></span>
             Sri Lanka &middot; Anonymous Clinical Research
@@ -34,10 +18,79 @@
             Studying statistical associations between smoking duration and disease onset
             through anonymised clinical records — built for doctors, statisticians, and public transparency.
         </p>
-        <div class="hero-cta-row">
+        <div class="hero-cta-row hero-cta-left">
             <a href="#graphs" class="btn btn-primary">Explore Live Graphs &darr;</a>
             <a href="#how" class="btn btn-outline">How It Works</a>
         </div>
+    </div>
+
+    <!-- Glowing Lungs "Planet" Orb inside Orbital Rings -->
+    <div class="lung-planet-wrap" aria-hidden="true">
+        <div class="lung-planet-glow"></div>
+        <svg viewBox="0 0 440 440" fill="none" class="lung-planet-svg">
+            <defs>
+                <radialGradient id="lungOrbBg" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#0b5a6d" stop-opacity="0.55"/>
+                    <stop offset="65%" stop-color="#011225" stop-opacity="0.72"/>
+                    <stop offset="100%" stop-color="#010610" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="lungLobeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#85fff0" stop-opacity="0.34"/>
+                    <stop offset="60%" stop-color="#3a8f97" stop-opacity="0.22"/>
+                    <stop offset="100%" stop-color="#0b5a6d" stop-opacity="0.4"/>
+                </linearGradient>
+                <filter id="aquaGlow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feGaussianBlur stdDeviation="4" result="blur"/>
+                    <feMerge>
+                        <feMergeNode in="blur"/>
+                        <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                </filter>
+            </defs>
+
+            <!-- Planetary Aura & Orbital Rings -->
+            <circle cx="220" cy="220" r="185" fill="url(#lungOrbBg)"/>
+            <circle cx="220" cy="220" r="204" stroke="#3a8f97" stroke-opacity="0.32" stroke-width="1" stroke-dasharray="4 10" class="orbit-spin-slow"/>
+            <circle cx="220" cy="220" r="174" stroke="#85fff0" stroke-opacity="0.42" stroke-width="1.5" stroke-dasharray="42 18 10 18" class="orbit-spin-reverse"/>
+            <ellipse cx="220" cy="220" rx="198" ry="68" transform="rotate(-22 220 220)" stroke="#73dabe" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="8 8"/>
+            <ellipse cx="220" cy="220" rx="198" ry="68" transform="rotate(22 220 220)" stroke="#ff6a2b" stroke-opacity="0.24" stroke-width="1" stroke-dasharray="4 12"/>
+
+            <!-- Orbiting Data Nodes -->
+            <g class="orbit-spin-slow">
+                <circle cx="220" cy="16" r="4" fill="#85fff0" filter="url(#aquaGlow)"/>
+                <circle cx="424" cy="220" r="3" fill="#ff6a2b"/>
+                <circle cx="220" cy="424" r="3.5" fill="#73dabe"/>
+            </g>
+
+            <!-- Breathing Human Lungs Centerpiece -->
+            <g class="lungs-breathe" filter="url(#aquaGlow)">
+                <!-- Trachea -->
+                <path d="M210 108 V168 L192 186 M230 108 V168 L248 186" stroke="#85fff0" stroke-width="3" stroke-linecap="round"/>
+                <line x1="212" y1="120" x2="228" y2="120" stroke="#73dabe" stroke-opacity="0.6" stroke-width="2"/>
+                <line x1="212" y1="134" x2="228" y2="134" stroke="#73dabe" stroke-opacity="0.6" stroke-width="2"/>
+                <line x1="212" y1="148" x2="228" y2="148" stroke="#73dabe" stroke-opacity="0.6" stroke-width="2"/>
+
+                <!-- Left Lung Lobe -->
+                <path d="M204 176 C158 174 122 220 126 276 C130 314 166 326 196 310 C208 302 208 262 206 212 Z"
+                      fill="url(#lungLobeGrad)" stroke="#85fff0" stroke-width="2.2"/>
+                <!-- Left Bronchial Tree -->
+                <path d="M192 186 Q168 198 150 218 M174 202 Q158 228 148 258 M168 226 Q180 256 172 288"
+                      stroke="#73dabe" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="150" cy="218" r="3" fill="#85fff0"/>
+                <circle cx="148" cy="258" r="3" fill="#85fff0"/>
+                <circle cx="172" cy="288" r="3" fill="#ff6a2b"/>
+
+                <!-- Right Lung Lobe -->
+                <path d="M236 176 C282 174 318 220 314 276 C310 314 274 326 244 310 C232 302 232 262 234 212 Z"
+                      fill="url(#lungLobeGrad)" stroke="#85fff0" stroke-width="2.2"/>
+                <!-- Right Bronchial Tree -->
+                <path d="M248 186 Q272 198 290 218 M266 202 Q282 228 292 258 M272 226 Q260 256 268 288"
+                      stroke="#73dabe" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="290" cy="218" r="3" fill="#85fff0"/>
+                <circle cx="292" cy="258" r="3" fill="#85fff0"/>
+                <circle cx="268" cy="288" r="3" fill="#ff6a2b"/>
+            </g>
+        </svg>
     </div>
 </section>
 
@@ -85,33 +138,51 @@
         Graphs refresh automatically every 5 minutes; any group with fewer than 5 cases is hidden.
     </p>
 
-    <!-- Looping Educational Motion Visual -->
-    <div class="video-awareness-card reveal">
-        <div class="video-header">
-            <div>
-                <h3>How Smoking Affects Your Lungs (Interactive Loop)</h3>
-                <p class="video-caption" id="lungStageCaption">01 · HEALTHY LUNGS — Clean oxygen flows freely into elastic alveoli</p>
+    <!-- Portrait-Mode Video Awareness Showcase -->
+    <div class="video-awareness-card portrait-showcase reveal">
+        <div class="portrait-video-col">
+            <div class="portrait-video-frame">
+                <video autoplay loop muted playsinline controls preload="metadata">
+                    <source src="/static/videos/smoking_web_v1.mp4" type="video/mp4">
+                    Your browser does not support HTML5 video playback.
+                </video>
             </div>
+        </div>
+
+        <div class="portrait-info-col">
             <span class="loop-badge">
                 <span class="hero-pill-dot" aria-hidden="true"></span>
-                15s Auto-Loop
+                Auto-Loop Awareness Video
             </span>
-        </div>
+            <h3>How Smoking Impacts Lung Health</h3>
+            <p class="text-muted">
+                This visual loop illustrates how inhaled smoke travels through the respiratory tract,
+                gradually affecting lung tissue elasticity and long-term disease risk.
+            </p>
 
-        <div class="video-frame">
-            <canvas id="lungCanvas" aria-label="Animated simulation showing healthy lungs, smoke entering lungs, and long-term damage"></canvas>
-            <div class="video-progress-track">
-                <div class="video-progress-fill" id="lungProgressBar"></div>
+            <div class="awareness-points">
+                <div class="awareness-point">
+                    <span class="point-tag">01</span>
+                    <div>
+                        <strong>Airway Exposure</strong>
+                        <p>Smoke particulates and toxins pass directly through the trachea into the bronchial branches.</p>
+                    </div>
+                </div>
+                <div class="awareness-point">
+                    <span class="point-tag">02</span>
+                    <div>
+                        <strong>Cumulative Duration Matters</strong>
+                        <p>Longer smoking duration before diagnosis is tracked in the 0–9, 10–19, 20–29, and 30+ year groups below.</p>
+                    </div>
+                </div>
+                <div class="awareness-point">
+                    <span class="point-tag">03</span>
+                    <div>
+                        <strong>Real Clinical Patterns</strong>
+                        <p>Compare this biological impact with the anonymous patient statistics rendered in the live charts below.</p>
+                    </div>
+                </div>
             </div>
-        </div>
-
-        <div class="video-controls">
-            <div class="stage-pills">
-                <button type="button" class="stage-pill active">01 Healthy Lungs</button>
-                <button type="button" class="stage-pill">02 Smoke Enters</button>
-                <button type="button" class="stage-pill">03 Lung Damage</button>
-            </div>
-            <button type="button" class="btn btn-outline btn-sm" id="lungPlayPause">&#9208; Pause</button>
         </div>
     </div>
 
@@ -214,5 +285,4 @@
 {% block scripts %}
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 <script src="/static/js/charts.js"></script>
-<script src="/static/js/lung_animation.js"></script>
 {% endblock %}
