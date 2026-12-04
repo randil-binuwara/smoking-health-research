@@ -6,12 +6,12 @@
 
 const REFRESH_MS = 5 * 60 * 1000;   // 5 minutes
 
-// Chart.js global defaults for dark theme (#000 ground · teal accent · risk orange)
-Chart.defaults.color = "#8b97a0";
-Chart.defaults.borderColor = "#1c2227";
+// Chart.js global defaults for SLIoT-inspired deep abyssal theme
+Chart.defaults.color = "#94b8bd";
+Chart.defaults.borderColor = "rgba(58, 143, 151, 0.22)";
 Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
 
-const PALETTE = ["#2dd4bf", "#ff6a2b", "#60a5fa", "#a78bfa", "#facc15"];
+const PALETTE = ["#85fff0", "#ff6a2b", "#73dabe", "#3a8f97", "#60a5fa"];
 
 let cancerChart = null;
 let diseasesChart = null;

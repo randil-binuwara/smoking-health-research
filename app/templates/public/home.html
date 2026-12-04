@@ -1,67 +1,218 @@
 {% extends "base.html" %}
-{% block title %}Home — Smoking & Health Research{% endblock %}
-{% block meta_description %}Learn about our smoking and health research project, see aggregate statistics and graphs.{% endblock %}
+{% block title %}SmokeStudy.lk — Smoking &amp; Health Research{% endblock %}
+{% block meta_description %}Learn about our smoking and health research project, see aggregate anonymous statistics and live graphs.{% endblock %}
 
 {% block content %}
-<section class="hero">
-    <h1>Smoking &amp; Health Research</h1>
-    <p class="hero-sub">Understanding the relationship between smoking history and disease through anonymous patient data.</p>
+<!-- SLIoT-Inspired Hero Stage with Rotating Orbital Rings -->
+<section class="hero-stage">
+    <div class="hero-orbit-bg" aria-hidden="true">
+        <svg viewBox="0 0 500 500" fill="none" class="hero-orbit-svg">
+            <circle cx="250" cy="250" r="235" stroke="#3a8f97" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="4 10" class="orbit-spin-slow"/>
+            <circle cx="250" cy="250" r="195" stroke="#85fff0" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="36 16 8 16" class="orbit-spin-reverse"/>
+            <circle cx="250" cy="250" r="150" stroke="#73dabe" stroke-opacity="0.22" stroke-width="1"/>
+            <circle cx="250" cy="250" r="105" stroke="#0b5a6d" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="3 6" class="orbit-spin-slow"/>
+            <line x1="250" y1="8" x2="250" y2="30" stroke="#85fff0" stroke-opacity="0.55" stroke-width="1.5"/>
+            <line x1="250" y1="470" x2="250" y2="492" stroke="#85fff0" stroke-opacity="0.55" stroke-width="1.5"/>
+            <line x1="8" y1="250" x2="30" y2="250" stroke="#85fff0" stroke-opacity="0.55" stroke-width="1.5"/>
+            <line x1="470" y1="250" x2="492" y2="250" stroke="#85fff0" stroke-opacity="0.55" stroke-width="1.5"/>
+            <circle cx="250" cy="55" r="3.5" fill="#85fff0" class="orbit-pulse"/>
+            <circle cx="445" cy="250" r="3" fill="#73dabe"/>
+            <circle cx="55" cy="250" r="3" fill="#73dabe"/>
+        </svg>
+    </div>
+
+    <div class="hero-content">
+        <div class="hero-pill">
+            <span class="hero-pill-dot" aria-hidden="true"></span>
+            Sri Lanka &middot; Anonymous Clinical Research
+        </div>
+        <h1>
+            Smoking &amp; Health<br>
+            <span class="hero-gradient-text">Research Portal</span>
+        </h1>
+        <p class="hero-sub">
+            Studying statistical associations between smoking duration and disease onset
+            through anonymised clinical records — built for doctors, statisticians, and public transparency.
+        </p>
+        <div class="hero-cta-row">
+            <a href="#graphs" class="btn btn-primary">Explore Live Graphs &darr;</a>
+            <a href="#how" class="btn btn-outline">How It Works</a>
+        </div>
+    </div>
 </section>
 
-<!-- Totals cards -->
-<div class="stats-row">
+<!-- Animated Totals Cards -->
+<div class="stats-row reveal">
     <div class="stat-card">
-        <span class="stat-num">{{ total_patients | default(0) }}</span>
+        <span class="stat-num" data-count="{{ total_patients | default(0) }}">{{ total_patients | default(0) }}</span>
         <span class="stat-label">Patients Recorded</span>
     </div>
     <div class="stat-card accent">
-        <span class="stat-num">{{ total_cancer | default(0) }}</span>
+        <span class="stat-num" data-count="{{ total_cancer | default(0) }}">{{ total_cancer | default(0) }}</span>
         <span class="stat-label">Cancer Cases Recorded</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-num">&ge; 5</span>
+        <span class="stat-label">Privacy Group Threshold</span>
     </div>
 </div>
 
-<!-- How it works -->
-<section class="card how-it-works">
-    <h2>How This Research Works</h2>
-    <ol>
-        <li><strong>Data collection:</strong> Doctors enter each patient's smoking history and known diseases into the secure database.</li>
-        <li><strong>Anonymisation:</strong> All patient names and personal details are removed before any analysis.</li>
-        <li><strong>Statistical analysis:</strong> Statisticians study patterns — such as the average age cancer appears after different lengths of smoking.</li>
-        <li><strong>Public results:</strong> Only combined, anonymous summaries are shown here. No individual can be identified.</li>
-        <li><strong>Purpose:</strong> The goal is to understand associations, not to give advice to individuals.</li>
-    </ol>
-    <div class="notice notice-warning">
-        ⚠️ <strong>Important notice:</strong> The graphs on this page show statistical <em>associations</em> in anonymous research data.
-        They do <strong>not</strong> prove that smoking caused any specific person's disease,
-        and this website is <strong>not</strong> medical advice.
-        Please consult a qualified doctor for health guidance.
+<!-- Continuous Moving Marquee Strip -->
+<div class="ticker-wrap" aria-label="Research principles">
+    <div class="ticker-track">
+        <span class="ticker-item"><span class="ticker-dot"></span> Anonymous Patient IDs</span>
+        <span class="ticker-item"><span class="ticker-dot"></span> Privacy Threshold &ge; 5 Cases</span>
+        <span class="ticker-item"><span class="ticker-dot"></span> Statistical Associations Only</span>
+        <span class="ticker-item"><span class="ticker-dot"></span> Not Medical Advice</span>
+        <span class="ticker-item"><span class="ticker-dot"></span> 5-Minute Live Refresh</span>
+        <span class="ticker-item"><span class="ticker-dot"></span> Role-Based Access Control</span>
+        <!-- Duplicate set for seamless infinite loop -->
+        <span class="ticker-item"><span class="ticker-dot"></span> Anonymous Patient IDs</span>
+        <span class="ticker-item"><span class="ticker-dot"></span> Privacy Threshold &ge; 5 Cases</span>
+        <span class="ticker-item"><span class="ticker-dot"></span> Statistical Associations Only</span>
+        <span class="ticker-item"><span class="ticker-dot"></span> Not Medical Advice</span>
+        <span class="ticker-item"><span class="ticker-dot"></span> 5-Minute Live Refresh</span>
+        <span class="ticker-item"><span class="ticker-dot"></span> Role-Based Access Control</span>
     </div>
-</section>
+</div>
 
-<!-- Graphs section -->
-<section class="card" id="graphs">
-    <h2>Research Graphs</h2>
-    <p class="text-muted">Graphs refresh automatically every 5 minutes. Groups with fewer than 5 cases are hidden to protect privacy.</p>
+<!-- 01 · Graphs & Awareness Visual Section -->
+<section class="section-block reveal" id="graphs">
+    <div class="section-eyebrow">01 &middot; Combined Public Data</div>
+    <h2 class="section-title">Live Research Graphs &amp; Lung Impact Visual</h2>
+    <p class="section-sub">
+        Watch how smoke affects lung function over time while exploring the live statistical graphs below.
+        Graphs refresh automatically every 5 minutes; any group with fewer than 5 cases is hidden.
+    </p>
+
+    <!-- Looping Educational Motion Visual -->
+    <div class="video-awareness-card reveal">
+        <div class="video-header">
+            <div>
+                <h3>How Smoking Affects Your Lungs (Interactive Loop)</h3>
+                <p class="video-caption" id="lungStageCaption">01 · HEALTHY LUNGS — Clean oxygen flows freely into elastic alveoli</p>
+            </div>
+            <span class="loop-badge">
+                <span class="hero-pill-dot" aria-hidden="true"></span>
+                15s Auto-Loop
+            </span>
+        </div>
+
+        <div class="video-frame">
+            <canvas id="lungCanvas" aria-label="Animated simulation showing healthy lungs, smoke entering lungs, and long-term damage"></canvas>
+            <div class="video-progress-track">
+                <div class="video-progress-fill" id="lungProgressBar"></div>
+            </div>
+        </div>
+
+        <div class="video-controls">
+            <div class="stage-pills">
+                <button type="button" class="stage-pill active">01 Healthy Lungs</button>
+                <button type="button" class="stage-pill">02 Smoke Enters</button>
+                <button type="button" class="stage-pill">03 Lung Damage</button>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="lungPlayPause">&#9208; Pause</button>
+        </div>
+    </div>
 
     <div class="chart-grid">
-        <div class="chart-box">
+        <div class="chart-box reveal reveal-delay-1">
             <h3>Average Age at Cancer Diagnosis by Years Smoked</h3>
             <canvas id="cancerAgeChart"></canvas>
             <p class="chart-note">Only cancers diagnosed after smoking started are included.</p>
         </div>
-        <div class="chart-box">
-            <h3>Top 10 Most Common Diseases</h3>
+        <div class="chart-box reveal reveal-delay-2">
+            <h3>Top 10 Most Common Recorded Diseases</h3>
             <canvas id="topDiseasesChart"></canvas>
+            <p class="chart-note">Diseases with fewer than 5 total cases are omitted.</p>
         </div>
     </div>
 </section>
 
-<div class="staff-link-row">
-    <a href="/auth/login" class="btn btn-outline">Staff Login →</a>
-</div>
+<!-- 02 · How It Works -->
+<section class="section-block reveal" id="how">
+    <div class="section-eyebrow">02 &middot; Research Workflow</div>
+    <h2 class="section-title">How This Research Works</h2>
+    <p class="section-sub">
+        Every record follows a strict privacy-first pipeline from clinical entry to public aggregation.
+    </p>
+
+    <div class="steps-grid">
+        <div class="card step-card reveal reveal-delay-1">
+            <span class="step-num">STEP 01</span>
+            <h3>Clinical Data Entry</h3>
+            <p class="text-muted">Authorised doctors record smoking history, birth date, and diagnosed diseases using a validated form.</p>
+        </div>
+        <div class="card step-card reveal reveal-delay-2">
+            <span class="step-num">STEP 02</span>
+            <h3>Random Patient IDs</h3>
+            <p class="text-muted">Each patient receives a random non-guessable ID (e.g. <code>PT-72ZFFSQM</code>). Names are never exposed publicly.</p>
+        </div>
+        <div class="card step-card reveal reveal-delay-3">
+            <span class="step-num">STEP 03</span>
+            <h3>Automatic Metrics</h3>
+            <p class="text-muted">Age, years smoked, age at diagnosis, and BMI are calculated consistently on the server.</p>
+        </div>
+        <div class="card step-card reveal reveal-delay-4">
+            <span class="step-num">STEP 04</span>
+            <h3>Anonymous Exports</h3>
+            <p class="text-muted">Statisticians download CSV datasets with birth year only — zero names, full birthdays, or doctor IDs.</p>
+        </div>
+    </div>
+
+    <div class="notice notice-warning mt-2">
+        &#9888;&#65039; <strong>Important Notice:</strong> The graphs on this page show statistical <em>associations</em> in anonymous research data.
+        They do <strong>not</strong> prove that smoking caused any specific person's disease, and this website is <strong>not</strong> medical advice.
+        Please consult a qualified doctor for personal health guidance.
+    </div>
+</section>
+
+<!-- 03 · FAQ -->
+<section class="section-block reveal" id="faq">
+    <div class="section-eyebrow">03 &middot; Questions &amp; Answers</div>
+    <h2 class="section-title">Frequently Asked Questions</h2>
+
+    <div class="faq-list">
+        <details class="faq-item">
+            <summary>Can anyone identify a patient from the public graphs?</summary>
+            <div class="faq-body">
+                No. Public graphs only show combined averages and counts. Any group or disease with fewer than 5 cases is automatically hidden.
+            </div>
+        </details>
+        <details class="faq-item">
+            <summary>Do these graphs prove smoking caused a person's disease?</summary>
+            <div class="faq-body">
+                No. Observational clinical records show statistical associations across groups, not individual causation. This portal does not provide medical advice.
+            </div>
+        </details>
+        <details class="faq-item">
+            <summary>Who can enter or download research data?</summary>
+            <div class="faq-body">
+                Only authenticated staff accounts created by an Administrator. Doctors enter patient records, and Statisticians download anonymised CSV files.
+            </div>
+        </details>
+    </div>
+</section>
+
+<!-- 04 · Privacy & Staff Portal CTA -->
+<section class="section-block reveal" id="contact">
+    <div class="card text-center">
+        <div class="section-eyebrow">04 &middot; Privacy, Ethics &amp; Access</div>
+        <h2 class="section-title">Protected by Design</h2>
+        <p class="section-sub" style="margin-inline: auto;">
+            Built with role-based access control, salted password hashing, 8-hour session expiry, and audit logging,
+            aligned with Sri Lanka's Personal Data Protection Act (PDPA).
+        </p>
+        <div class="hero-cta-row">
+            <a href="/auth/login" class="btn btn-primary">Staff Login Portal &rarr;</a>
+            <a href="#graphs" class="btn btn-outline">Back to Top Graphs</a>
+        </div>
+    </div>
+</section>
 {% endblock %}
 
 {% block scripts %}
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 <script src="/static/js/charts.js"></script>
+<script src="/static/js/lung_animation.js"></script>
 {% endblock %}

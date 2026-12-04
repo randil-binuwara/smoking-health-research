@@ -3,38 +3,121 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Smoking & Health Research{% endblock %}</title>
-    <meta name="description" content="{% block meta_description %}A research system studying the relationship between smoking history and disease.{% endblock %}">
+    <title>{% block title %}SmokeStudy.lk — Smoking &amp; Health Research{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}Sri Lanka's anonymous smoking and health research portal. Exploring statistical associations between smoking history and disease.{% endblock %}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-    <meta name="theme-color" content="#000000">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#010610">
     <link rel="stylesheet" href="/static/css/style.css">
     {% block extra_head %}{% endblock %}
 </head>
 <body>
-    <header class="nav">
-        <a href="/" class="brand">🫁 SmokeStudy<span>.lk</span></a>
-        <nav class="nav-links">
+    <!-- Sticky Glassmorphic Header -->
+    <header class="nav" id="siteHeader">
+        <a href="/" class="brand">
+            <span class="brand-mark" aria-hidden="true">🫁</span>
+            <span>SmokeStudy<span>.lk</span></span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
             <a href="/#graphs"><b>01</b> Graphs</a>
-            <a href="/#how"><b>02</b> How it works</a>
+            <a href="/#how"><b>02</b> How It Works</a>
             <a href="/#faq"><b>03</b> FAQ</a>
-            <a href="/#contact"><b>04</b> Contact</a>
+            <a href="/#contact"><b>04</b> Privacy &amp; Ethics</a>
         </nav>
-        {% if request.cookies.get("access_token") %}
-            <a href="/auth/logout" class="btn btn-primary">Logout</a>
-        {% else %}
-            <a href="/auth/login" class="btn btn-primary">Staff Login</a>
-        {% endif %}
+
+        <div class="nav-actions">
+            {% if request.cookies.get("access_token") %}
+                <a href="/auth/logout" class="btn btn-outline btn-sm">Logout</a>
+            {% else %}
+                <a href="/auth/login" class="btn btn-primary btn-sm">Staff Login</a>
+            {% endif %}
+            <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+        </div>
     </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+        <a href="/#graphs"><b>01</b> Research Graphs</a>
+        <a href="/#how"><b>02</b> How It Works</a>
+        <a href="/#faq"><b>03</b> FAQ</a>
+        <a href="/#contact"><b>04</b> Privacy &amp; Ethics</a>
+        {% if request.cookies.get("access_token") %}
+            <a href="/auth/logout"><b>→</b> Logout</a>
+        {% else %}
+            <a href="/auth/login"><b>→</b> Staff Login</a>
+        {% endif %}
+    </div>
 
     <main class="container">
         {% block content %}{% endblock %}
     </main>
 
-    <footer class="footer">
-        <p>Smoking &amp; Health Research &middot; Sri Lanka</p>
-        <p class="mono">All data is anonymous &middot; Groups under 5 are hidden</p>
-        <p class="mono">Statistical associations only &middot; Not medical advice</p>
+    <!-- Professional 3-Column Footer with Orbital SVG Emblem -->
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-brand-col">
+                <a href="/" class="brand">
+                    <span class="brand-mark" aria-hidden="true">🫁</span>
+                    <span>SmokeStudy<span>.lk</span></span>
+                </a>
+                <p>
+                    An anonymous clinical research initiative studying statistical associations
+                    between smoking duration and disease onset across Sri Lanka.
+                </p>
+            </div>
+
+            <div class="footer-emblem" aria-hidden="true">
+                <svg viewBox="0 0 240 240" fill="none">
+                    <defs>
+                        <radialGradient id="footerGlow" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#85fff0" stop-opacity="0.28"/>
+                            <stop offset="60%" stop-color="#0b5a6d" stop-opacity="0.12"/>
+                            <stop offset="100%" stop-color="#010610" stop-opacity="0"/>
+                        </radialGradient>
+                    </defs>
+                    <circle cx="120" cy="120" r="110" fill="url(#footerGlow)"/>
+                    <circle cx="120" cy="120" r="96" stroke="#3a8f97" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="4 8" class="orbit-spin-slow"/>
+                    <circle cx="120" cy="120" r="76" stroke="#85fff0" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="24 12 6 12" class="orbit-spin-reverse"/>
+                    <circle cx="120" cy="120" r="54" stroke="#73dabe" stroke-opacity="0.3" stroke-width="1"/>
+                    <circle cx="120" cy="24" r="3" fill="#85fff0" class="orbit-pulse"/>
+                    <circle cx="216" cy="120" r="2.5" fill="#73dabe"/>
+                    <circle cx="24" cy="120" r="2.5" fill="#73dabe"/>
+                    <text x="120" y="124" text-anchor="middle" fill="#85fff0" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="2">PDPA · ANON</text>
+                </svg>
+            </div>
+
+            <div class="footer-links-col">
+                <div>
+                    <div class="footer-col-title">Navigation</div>
+                    <ul class="footer-nav">
+                        <li><a href="/#graphs">01 · Research Graphs</a></li>
+                        <li><a href="/#how">02 · How It Works</a></li>
+                        <li><a href="/#faq">03 · FAQ</a></li>
+                        <li><a href="/#contact">04 · Privacy &amp; Ethics</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="footer-col-title">Portals &amp; Safeguards</div>
+                    <ul class="footer-nav">
+                        <li><a href="/auth/login">Staff Login Portal</a></li>
+                        <li><a href="/api/stats/graphs">Public JSON API</a></li>
+                        <li><a href="/#contact">PDPA Compliance</a></li>
+                        <li><a href="/#faq">Privacy Threshold (&ge; 5)</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 SmokeStudy.lk &mdash; Smoking &amp; Health Research Portal. All rights reserved.</p>
+            <div class="footer-badges">
+                <span>Groups &lt; 5 Hidden</span>
+                <span>Associations Only</span>
+                <span>Not Medical Advice</span>
+            </div>
+        </div>
     </footer>
 
     <script src="/static/js/ui.js"></script>
