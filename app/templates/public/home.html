@@ -24,73 +24,12 @@
         </div>
     </div>
 
-    <!-- Glowing Lungs "Planet" Orb inside Orbital Rings -->
+    <!-- Realistic 3D Earth -> Zoom into Sri Lanka -> Disease Alerts Loop -->
     <div class="lung-planet-wrap" aria-hidden="true">
         <div class="lung-planet-glow"></div>
-        <svg viewBox="0 0 440 440" fill="none" class="lung-planet-svg">
-            <defs>
-                <radialGradient id="lungOrbBg" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#0b5a6d" stop-opacity="0.55"/>
-                    <stop offset="65%" stop-color="#011225" stop-opacity="0.72"/>
-                    <stop offset="100%" stop-color="#010610" stop-opacity="0"/>
-                </radialGradient>
-                <linearGradient id="lungLobeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#85fff0" stop-opacity="0.34"/>
-                    <stop offset="60%" stop-color="#3a8f97" stop-opacity="0.22"/>
-                    <stop offset="100%" stop-color="#0b5a6d" stop-opacity="0.4"/>
-                </linearGradient>
-                <filter id="aquaGlow" x="-20%" y="-20%" width="140%" height="140%">
-                    <feGaussianBlur stdDeviation="4" result="blur"/>
-                    <feMerge>
-                        <feMergeNode in="blur"/>
-                        <feMergeNode in="SourceGraphic"/>
-                    </feMerge>
-                </filter>
-            </defs>
-
-            <!-- Planetary Aura & Orbital Rings -->
-            <circle cx="220" cy="220" r="185" fill="url(#lungOrbBg)"/>
-            <circle cx="220" cy="220" r="204" stroke="#3a8f97" stroke-opacity="0.32" stroke-width="1" stroke-dasharray="4 10" class="orbit-spin-slow"/>
-            <circle cx="220" cy="220" r="174" stroke="#85fff0" stroke-opacity="0.42" stroke-width="1.5" stroke-dasharray="42 18 10 18" class="orbit-spin-reverse"/>
-            <ellipse cx="220" cy="220" rx="198" ry="68" transform="rotate(-22 220 220)" stroke="#73dabe" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="8 8"/>
-            <ellipse cx="220" cy="220" rx="198" ry="68" transform="rotate(22 220 220)" stroke="#ff6a2b" stroke-opacity="0.24" stroke-width="1" stroke-dasharray="4 12"/>
-
-            <!-- Orbiting Data Nodes -->
-            <g class="orbit-spin-slow">
-                <circle cx="220" cy="16" r="4" fill="#85fff0" filter="url(#aquaGlow)"/>
-                <circle cx="424" cy="220" r="3" fill="#ff6a2b"/>
-                <circle cx="220" cy="424" r="3.5" fill="#73dabe"/>
-            </g>
-
-            <!-- Breathing Human Lungs Centerpiece -->
-            <g class="lungs-breathe" filter="url(#aquaGlow)">
-                <!-- Trachea -->
-                <path d="M210 108 V168 L192 186 M230 108 V168 L248 186" stroke="#85fff0" stroke-width="3" stroke-linecap="round"/>
-                <line x1="212" y1="120" x2="228" y2="120" stroke="#73dabe" stroke-opacity="0.6" stroke-width="2"/>
-                <line x1="212" y1="134" x2="228" y2="134" stroke="#73dabe" stroke-opacity="0.6" stroke-width="2"/>
-                <line x1="212" y1="148" x2="228" y2="148" stroke="#73dabe" stroke-opacity="0.6" stroke-width="2"/>
-
-                <!-- Left Lung Lobe -->
-                <path d="M204 176 C158 174 122 220 126 276 C130 314 166 326 196 310 C208 302 208 262 206 212 Z"
-                      fill="url(#lungLobeGrad)" stroke="#85fff0" stroke-width="2.2"/>
-                <!-- Left Bronchial Tree -->
-                <path d="M192 186 Q168 198 150 218 M174 202 Q158 228 148 258 M168 226 Q180 256 172 288"
-                      stroke="#73dabe" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round"/>
-                <circle cx="150" cy="218" r="3" fill="#85fff0"/>
-                <circle cx="148" cy="258" r="3" fill="#85fff0"/>
-                <circle cx="172" cy="288" r="3" fill="#ff6a2b"/>
-
-                <!-- Right Lung Lobe -->
-                <path d="M236 176 C282 174 318 220 314 276 C310 314 274 326 244 310 C232 302 232 262 234 212 Z"
-                      fill="url(#lungLobeGrad)" stroke="#85fff0" stroke-width="2.2"/>
-                <!-- Right Bronchial Tree -->
-                <path d="M248 186 Q272 198 290 218 M266 202 Q282 228 292 258 M272 226 Q260 256 268 288"
-                      stroke="#73dabe" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round"/>
-                <circle cx="290" cy="218" r="3" fill="#85fff0"/>
-                <circle cx="292" cy="258" r="3" fill="#85fff0"/>
-                <circle cx="268" cy="288" r="3" fill="#ff6a2b"/>
-            </g>
-        </svg>
+        <div id="earthGlobeStage" class="earth-globe-stage">
+            <div id="earthAlertOverlay" class="earth-alert-overlay"></div>
+        </div>
     </div>
 </section>
 
@@ -265,18 +204,41 @@
     </div>
 </section>
 
-<!-- 04 · Privacy & Staff Portal CTA -->
+<!-- 04 · Privacy, Credits & Technical Support -->
 <section class="section-block reveal" id="contact">
     <div class="card text-center">
-        <div class="section-eyebrow">04 &middot; Privacy, Ethics &amp; Access</div>
+        <div class="section-eyebrow">04 &middot; Privacy, Credits &amp; Support</div>
         <h2 class="section-title">Protected by Design</h2>
         <p class="section-sub" style="margin-inline: auto;">
             Built with role-based access control, salted password hashing, 8-hour session expiry, and audit logging,
             aligned with Sri Lanka's Personal Data Protection Act (PDPA).
         </p>
-        <div class="hero-cta-row">
+
+        <div class="credits-grid">
+            <div class="credit-box">
+                <span class="credit-role">Research By</span>
+                <strong>Chathuka Anujaya</strong>
+                <span class="text-muted">Undergraduate, MBBS &middot; University of Colombo</span>
+            </div>
+            <div class="credit-box">
+                <span class="credit-role">Website By</span>
+                <strong>Randil Binuwara</strong>
+                <span class="text-muted">Undergraduate, BSc (Hons) Electronics &amp; Computer Science &middot; University of Kelaniya</span>
+            </div>
+        </div>
+
+        <div class="hero-cta-row mt-2">
             <a href="/auth/login" class="btn btn-primary">Staff Login Portal &rarr;</a>
-            <a href="#graphs" class="btn btn-outline">Back to Top Graphs</a>
+            <a href="https://wa.me/94768098035?text=Hello%2C%20I%20have%20a%20technical%20issue%20with%20SmokeStudy.lk"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-whatsapp"
+               aria-label="WhatsApp Technical Support">
+                <svg viewBox="0 0 32 32" width="18" height="18" fill="currentColor" aria-hidden="true">
+                    <path d="M16.004 2.667C8.64 2.667 2.667 8.64 2.667 16.004c0 2.352.616 4.648 1.787 6.672L2.667 29.333l6.827-1.787a13.28 13.28 0 0 0 6.51 1.707h.005c7.363 0 13.336-5.973 13.336-13.336 0-3.563-1.387-6.912-3.904-9.432a13.25 13.25 0 0 0-9.437-3.818zm0 24.336h-.004a11.04 11.04 0 0 1-5.632-1.541l-.404-.24-4.051 1.06 1.081-3.95-.263-.418a11.03 11.03 0 0 1-1.693-5.91c0-6.101 4.965-11.067 11.07-11.067 2.955 0 5.733 1.152 7.821 3.243a10.99 10.99 0 0 1 3.243 7.824c0 6.101-4.965 11.003-11.168 11.003zm6.069-8.288c-.332-.167-1.968-.971-2.272-1.081-.305-.111-.527-.167-.748.167-.221.333-.859 1.081-1.053 1.304-.193.221-.387.249-.72.083-.332-.167-1.404-.517-2.675-1.651-.989-.883-1.656-1.973-1.85-2.307-.193-.333-.021-.513.145-.679.15-.149.332-.388.499-.581.167-.194.221-.333.332-.555.111-.221.056-.416-.028-.581-.083-.167-.748-1.803-1.025-2.468-.271-.649-.545-.561-.748-.571l-.637-.011c-.221 0-.581.083-.885.416-.305.333-1.163 1.136-1.163 2.771s1.191 3.213 1.357 3.435c.167.221 2.344 3.579 5.677 5.019.793.342 1.412.547 1.895.7.796.253 1.52.217 2.093.132.639-.096 1.968-.805 2.245-1.581.277-.777.277-1.443.193-1.581-.083-.139-.305-.221-.637-.388z"/>
+                </svg>
+                WhatsApp Support
+            </a>
         </div>
     </div>
 </section>
@@ -284,5 +246,7 @@
 
 {% block scripts %}
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script src="/static/js/charts.js"></script>
+<script src="/static/js/earth_srilanka_loop.js"></script>
 {% endblock %}

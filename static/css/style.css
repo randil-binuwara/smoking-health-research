@@ -1068,11 +1068,95 @@ small {
   pointer-events: none;
 }
 
-.lung-planet-svg {
-  width: min(100%, 420px);
-  height: auto;
+.lung-planet-svg,
+.earth-srilanka-canvas,
+.earth-globe-stage {
+  width: min(100%, 440px);
   position: relative;
   z-index: 1;
+  display: block;
+  margin-inline: auto;
+}
+
+.earth-globe-stage canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 50%;
+}
+
+.earth-alert-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 3;
+}
+
+.earth-popup-alert {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.34rem 0.78rem;
+  border-radius: 999px;
+  background: rgba(1, 12, 26, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid var(--risk);
+  color: var(--foam);
+  font-family: var(--font);
+  font-size: 0.74rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65), 0 0 14px rgba(255, 106, 43, 0.32);
+  opacity: 0;
+  transition: opacity 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.earth-popup-alert.alert-danger {
+  border-color: var(--danger);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65), 0 0 14px rgba(255, 101, 132, 0.35);
+}
+
+.earth-popup-alert.alert-warn {
+  border-color: var(--warning);
+}
+
+.popup-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  color: var(--risk);
+  box-shadow: 0 0 8px currentColor;
+  animation: pulseDot 1.4s ease-in-out infinite;
+}
+
+.earth-popup-alert.alert-danger .popup-dot {
+  color: var(--danger);
+}
+
+.earth-popup-alert.alert-warn .popup-dot {
+  color: var(--warning);
+}
+
+.earth-sl-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--aqua);
+  background: rgba(1, 12, 26, 0.85);
+  border: 1px solid rgba(133, 255, 240, 0.35);
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.35s ease;
 }
 
 .lungs-breathe {
@@ -1467,6 +1551,111 @@ code {
   border-radius: 999px;
   border: 1px solid var(--border);
   background: rgba(1, 18, 37, 0.65);
+}
+
+/* ── Credits & Floating WhatsApp Support Button ────────────────────────────── */
+.footer-credits {
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(58, 143, 151, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.84rem;
+}
+
+.footer-credits strong {
+  color: var(--aqua);
+  font-weight: 600;
+}
+
+.footer-credits span {
+  color: var(--muted);
+}
+
+.credits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin: 1.75rem 0 1.25rem;
+  text-align: left;
+}
+
+.credit-box {
+  padding: 1.25rem 1.4rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: rgba(1, 12, 26, 0.72);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.credit-role {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--aqua);
+}
+
+.credit-box strong {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--foam);
+}
+
+.btn-whatsapp {
+  background: #25d366;
+  color: #01140b;
+  border-color: #25d366;
+}
+
+.btn-whatsapp:hover {
+  background: #36e278;
+  color: #01140b;
+  box-shadow: 0 0 26px rgba(37, 211, 102, 0.45);
+}
+
+.whatsapp-float {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 120;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55), 0 0 22px rgba(37, 211, 102, 0.45);
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+}
+
+.whatsapp-float svg {
+  width: 30px;
+  height: 30px;
+}
+
+.whatsapp-float:hover {
+  transform: translateY(-4px) scale(1.06);
+  background: #2be06f;
+  color: #ffffff;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 32px rgba(37, 211, 102, 0.65);
+}
+
+@media (max-width: 640px) {
+  .whatsapp-float {
+    right: 16px;
+    bottom: 16px;
+    width: 50px;
+    height: 50px;
+  }
+  .whatsapp-float svg {
+    width: 26px;
+    height: 26px;
+  }
 }
 
 /* ── Responsive ────────────────────────────────────────────────────────────── */
