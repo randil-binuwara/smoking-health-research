@@ -1054,24 +1054,32 @@ small {
 
 .lung-planet-wrap {
   position: relative;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 440px;
+  aspect-ratio: 1 / 1;
+  margin-inline: auto;
 }
 
 .lung-planet-glow {
   position: absolute;
-  width: 72%;
-  height: 72%;
+  inset: 12%;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(133, 255, 240, 0.22), rgba(11, 90, 109, 0.12) 55%, transparent 75%);
   filter: blur(26px);
   pointer-events: none;
+  z-index: 0;
 }
 
 .lung-planet-svg,
 .earth-srilanka-canvas,
 .earth-globe-stage {
-  width: min(100%, 440px);
+  width: 100%;
+  height: 100%;
+  max-width: 440px;
+  max-height: 440px;
   position: relative;
   z-index: 1;
   display: block;
@@ -1159,86 +1167,84 @@ small {
   transition: opacity 0.35s ease;
 }
 
-/* ── iPhone-Style Notification Pop-Ups ─────────────────────────────────────── */
+/* ── Classic Frosted-Glass iPhone Notification Pop-Ups ─────────────────────── */
 .ios-notif {
   position: absolute;
   top: 0;
   left: 0;
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  width: 176px;
-  padding: 0.5rem 0.65rem;
-  border-radius: 16px;
-  background: rgba(18, 25, 38, 0.84);
+  width: 215px;
+  border-radius: 14px;
+  background: rgba(242, 246, 250, 0.88);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65), 0 0 18px rgba(255, 106, 43, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
   opacity: 0;
   will-change: transform, opacity;
-}
-
-.ios-notif.ios-risk {
-  border-color: rgba(255, 106, 43, 0.55);
-}
-
-.ios-notif.ios-danger {
-  border-color: rgba(255, 101, 132, 0.55);
-}
-
-.ios-notif.ios-warn {
-  border-color: rgba(255, 190, 118, 0.55);
-}
-
-.ios-notif-icon {
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
-  background: rgba(255, 255, 255, 0.08);
-  display: grid;
-  place-items: center;
-  font-size: 0.95rem;
-  flex-shrink: 0;
-}
-
-.ios-notif-body {
-  flex: 1;
-  min-width: 0;
   text-align: left;
 }
 
-.ios-notif-top {
+.ios-notif-header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  font-size: 0.56rem;
-  letter-spacing: 0.05em;
-  color: rgba(238, 249, 248, 0.65);
-  margin-bottom: 1px;
+  justify-content: space-between;
+  padding: 5px 10px;
+  background: rgba(255, 255, 255, 0.42);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
 }
 
+.ios-notif-app-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ios-notif-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: #ef4444;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 0.68rem;
+  flex-shrink: 0;
+}
+
+.ios-notif.ios-risk .ios-notif-icon   { background: #ea580c; }
+.ios-notif.ios-danger .ios-notif-icon { background: #dc2626; }
+.ios-notif.ios-warn .ios-notif-icon   { background: #d97706; }
+
 .ios-notif-app {
+  font-size: 0.62rem;
   font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #475569;
+  text-transform: uppercase;
+}
+
+.ios-notif-time {
+  font-size: 0.62rem;
+  color: #64748b;
+}
+
+.ios-notif-body {
+  padding: 7px 10px 9px;
 }
 
 .ios-notif-title {
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  color: #ffffff;
-  line-height: 1.15;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  color: #0f172a;
+  line-height: 1.2;
 }
 
 .ios-notif-sub {
-  font-size: 0.62rem;
-  color: var(--muted);
-  line-height: 1.2;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font-size: 0.70rem;
+  color: #334155;
+  line-height: 1.25;
+  margin-top: 2px;
 }
 
 .lungs-breathe {

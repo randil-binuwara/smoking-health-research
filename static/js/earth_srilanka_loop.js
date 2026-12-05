@@ -210,24 +210,26 @@
   slAnchor.position.copy(SL_DIR.clone().multiplyScalar(1.005));
   earthMesh.add(slAnchor);
 
-  // ── 5. iPhone-Style Notification Pop-Ups from Sri Lanka Area ────────────────
+  // ── 5. Classic iPhone-Style Notification Pop-Ups from Sri Lanka Area ────────
   const NOTIFS = [
-    { icon: "🫁", title: "Lung Cancer Risk",  sub: "Sri Lanka · Smoking Alert", dx: -74, dy: -62, delay: 0.04, cls: "ios-risk" },
-    { icon: "❤️", title: "Heart Attack",      sub: "Sri Lanka · Cardiac Risk",  dx:  68, dy: -32, delay: 0.22, cls: "ios-danger" },
-    { icon: "⚠️", title: "COPD & Bronchitis", sub: "Sri Lanka · Airway Alert",  dx: -70, dy:  44, delay: 0.42, cls: "ios-warn" },
-    { icon: "🧠", title: "Stroke Risk",       sub: "Sri Lanka · Vascular Alert", dx:  64, dy:  56, delay: 0.62, cls: "ios-danger" },
+    { icon: "🫁", title: "Lung Cancer",  sub: "High risk linked to smoking years.", time: "now",    dx: -78, dy: -66, delay: 0.04, cls: "ios-risk" },
+    { icon: "❤️", title: "Heart Attack", sub: "Cardiovascular alert in Sri Lanka.", time: "1m ago", dx:  74, dy: -28, delay: 0.22, cls: "ios-danger" },
+    { icon: "⚠️", title: "COPD Alert",   sub: "Chronic airway damage detected.",    time: "2m ago", dx: -72, dy:  48, delay: 0.42, cls: "ios-warn" },
+    { icon: "🧠", title: "Stroke Risk",  sub: "Vascular risk rises with duration.", time: "3m ago", dx:  70, dy:  62, delay: 0.62, cls: "ios-danger" },
   ];
 
   const notifEls = NOTIFS.map((n) => {
     const el = document.createElement("div");
     el.className = `ios-notif ${n.cls}`;
     el.innerHTML = `
-      <div class="ios-notif-icon">${n.icon}</div>
-      <div class="ios-notif-body">
-        <div class="ios-notif-top">
-          <span class="ios-notif-app">SMOKESTUDY</span>
-          <span class="ios-notif-time">now</span>
+      <div class="ios-notif-header">
+        <div class="ios-notif-app-wrap">
+          <span class="ios-notif-icon">${n.icon}</span>
+          <span class="ios-notif-app">HEALTH ALERT</span>
         </div>
+        <span class="ios-notif-time">${n.time}</span>
+      </div>
+      <div class="ios-notif-body">
         <div class="ios-notif-title">${n.title}</div>
         <div class="ios-notif-sub">${n.sub}</div>
       </div>
