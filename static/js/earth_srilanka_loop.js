@@ -1,7 +1,7 @@
 /**
  * earth_srilanka_loop.js — Realistic 3D WebGL Earth (Three.js)
- * Loop: 1) Rotating 3D Earth in space -> 2) Smooth camera zoom into Sri Lanka
- *       3) Pop-up health risk alerts over Sri Lanka -> 4) Zoom out & loop
+ * Loop: 1) Rotating 3D Earth in space -> 2) Deep zoom into Sri Lanka's real coastline
+ *       3) iPhone-style notification alerts popping from Sri Lanka -> 4) Zoom out & loop
  */
 
 (function () {
@@ -14,7 +14,7 @@
 
   // Scene, Camera, Renderer
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+  const camera = new THREE.PerspectiveCamera(34, 1, 0.05, 100);
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   container.appendChild(renderer.domElement);
@@ -43,36 +43,52 @@
     starPos[i + 2] = r * Math.cos(phi);
   }
   starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
-  const starMat = new THREE.PointsMaterial({ color: 0xcffafe, size: 0.09, transparent: true, opacity: 0.75 });
-  const stars = new THREE.Points(starGeo, starMat);
-  scene.add(stars);
+  const starMat = new THREE.PointsMaterial({ color: 0xcffafe, size: 0.08, transparent: true, opacity: 0.75 });
+  scene.add(new THREE.Points(starGeo, starMat));
 
-  // ── 2. Procedural Fallback Earth Texture (used immediately & if CDN offline) ─
+  // Real Sri Lanka coastal coordinates (lat, lon)
+  const SL_COAST_LATLON = [
+    [9.82, 80.22], // Point Pedro (Jaffna)
+    [9.66, 80.42],
+    [9.27, 80.80], // Mullaitivu
+    [8.95, 80.98],
+    [8.58, 81.23], // Trincomalee
+    [8.12, 81.46],
+    [7.72, 81.70], // Batticaloa
+    [7.41, 81.83], // Kalmunai
+    [6.87, 81.84], // Pottuvil
+    [6.37, 81.52], // Yala
+    [6.12, 81.12], // Hambantota
+    [5.94, 80.55], // Matara / Dondra Head
+    [6.03, 80.22], // Galle
+    [6.58, 79.96], // Kalutara
+    [6.93, 79.84], // Colombo
+    [7.21, 79.83], // Negombo
+    [7.58, 79.80], // Chilaw
+    [8.03, 79.83], // Puttalam
+    [8.45, 79.89], // Wilpattu
+    [8.98, 79.90], // Mannar
+    [9.28, 80.05],
+    [9.62, 79.98], // Jaffna West
+    [9.79, 80.06],
+  ];
+
+  // ── 2. Procedural Fallback Earth Texture (high-detail if offline) ───────────
   function createFallbackEarthTexture() {
     const c = document.createElement("canvas");
-    c.width = 1024;
-    c.height = 512;
+    c.width = 2048;
+    c.height = 1024;
     const ctx = c.getContext("2d");
 
-    // Deep ocean gradient
-    const ocean = ctx.createLinearGradient(0, 0, 0, 512);
+    const ocean = ctx.createLinearGradient(0, 0, 0, 1024);
     ocean.addColorStop(0, "#0b2e4a");
-    ocean.addColorStop(0.5, "#072038");
+    ocean.addColorStop(0.5, "#061d33");
     ocean.addColorStop(1, "#0b2e4a");
     ctx.fillStyle = ocean;
-    ctx.fillRect(0, 0, 1024, 512);
+    ctx.fillRect(0, 0, 2048, 1024);
 
-    // Subtle ocean bathymetry ripples
-    ctx.fillStyle = "rgba(56, 189, 248, 0.08)";
-    for (let i = 0; i < 60; i++) {
-      ctx.beginPath();
-      ctx.arc(Math.random() * 1024, Math.random() * 512, 12 + Math.random() * 35, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // Helper: lon/lat to equirectangular x/y
-    const toXY = (lon, lat) => [((lon + 180) / 360) * 1024, ((90 - lat) / 180) * 512];
-    const drawLand = (pts, color = "#1f6f58") => {
+    const toXY = (lon, lat) => [((lon + 180) / 360) * 2048, ((90 - lat) / 180) * 1024];
+    const drawLand = (pts, color = "#1f6f58", stroke = "#4ade80") => {
       ctx.beginPath();
       pts.forEach(([lo, la], i) => {
         const [x, y] = toXY(lo, la);
@@ -81,23 +97,20 @@
       ctx.closePath();
       ctx.fillStyle = color;
       ctx.fill();
-      ctx.strokeStyle = "#4ade80";
-      ctx.lineWidth = 1;
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = 1.5;
       ctx.stroke();
     };
 
-    // North & South America
+    // Major continents
     drawLand([[-165, 65], [-130, 70], [-60, 52], [-78, 25], [-98, 18], [-115, 30], [-145, 55]]);
     drawLand([[-80, 10], [-52, 5], [-35, -8], [-55, -35], [-70, -52], [-78, -20]]);
-    // Europe & Africa
     drawLand([[-10, 36], [5, 52], [35, 62], [55, 58], [45, 40], [22, 36]]);
     drawLand([[-16, 15], [10, 35], [38, 30], [50, 12], [36, -24], [18, -34], [8, 2]]);
-    // Asia & India
     drawLand([[45, 38], [80, 72], [140, 68], [135, 38], [118, 22], [102, 12], [88, 22], [78, 8], [68, 24], [52, 26]]);
-    // Sri Lanka (highlighted!)
-    drawLand([[79.7, 9.8], [81.8, 7.6], [81.2, 6.0], [80.0, 6.1], [79.6, 8.2]], "#34d399");
-    // Australia
     drawLand([[114, -22], [142, -12], [153, -28], [138, -38], [115, -34]]);
+    // Real Sri Lanka coastal shape
+    drawLand(SL_COAST_LATLON.map(([la, lo]) => [lo, la]), "#2dd4bf", "#85fff0");
 
     const tex = new THREE.CanvasTexture(c);
     tex.colorSpace = THREE.SRGBColorSpace;
@@ -111,10 +124,9 @@
   const earthMat = new THREE.MeshPhongMaterial({
     map: createFallbackEarthTexture(),
     specular: new THREE.Color(0x226688),
-    shininess: 22,
+    shininess: 24,
   });
 
-  // Load high-resolution NASA/Three.js satellite Earth texture
   const loader = new THREE.TextureLoader();
   loader.setCrossOrigin("anonymous");
   loader.load(
@@ -139,7 +151,7 @@
   // Drifting Cloud Layer
   const cloudMat = new THREE.MeshPhongMaterial({
     transparent: true,
-    opacity: 0.35,
+    opacity: 0.32,
     depthWrite: false,
   });
   loader.load(
@@ -149,26 +161,28 @@
       cloudMat.needsUpdate = true;
     }
   );
-  const clouds = new THREE.Mesh(new THREE.SphereGeometry(1.016, 48, 48), cloudMat);
+  const clouds = new THREE.Mesh(new THREE.SphereGeometry(1.014, 48, 48), cloudMat);
   earthGroup.add(clouds);
 
   // Outer Atmospheric Rim Halo
-  const atmosGeo = new THREE.SphereGeometry(1.07, 48, 48);
-  const atmosMat = new THREE.MeshBasicMaterial({
-    color: 0x38bdf8,
-    transparent: true,
-    opacity: 0.14,
-    side: THREE.BackSide,
-  });
-  earthGroup.add(new THREE.Mesh(atmosGeo, atmosMat));
+  const atmosMesh = new THREE.Mesh(
+    new THREE.SphereGeometry(1.06, 48, 48),
+    new THREE.MeshBasicMaterial({
+      color: 0x38bdf8,
+      transparent: true,
+      opacity: 0.14,
+      side: THREE.BackSide,
+    })
+  );
+  earthGroup.add(atmosMesh);
 
-  // Lighting (Sun + soft ambient space fill)
-  scene.add(new THREE.AmbientLight(0x88bbee, 0.85));
+  // Lighting
+  scene.add(new THREE.AmbientLight(0x99ccee, 0.95));
   const sunLight = new THREE.DirectionalLight(0xffffff, 1.85);
   sunLight.position.set(4, 2.5, 5);
   scene.add(sunLight);
 
-  // ── 4. Exact 3D Coordinate for Sri Lanka (7.87°N, 80.77°E) ──────────────────
+  // ── 4. Exact 3D Coordinate & Real Coastline Outline for Sri Lanka ───────────
   function latLonToVec3(latDeg, lonDeg, radius) {
     const phi = (90 - latDeg) * (Math.PI / 180);
     const theta = (lonDeg + 180) * (Math.PI / 180);
@@ -178,111 +192,135 @@
     return new THREE.Vector3(x, y, z);
   }
 
+  // Real Sri Lanka 3D coastline ribbon on the sphere surface
+  const slPts = SL_COAST_LATLON.map(([la, lo]) => latLonToVec3(la, lo, 1.003));
+  slPts.push(slPts[0].clone());
+  const slLineGeo = new THREE.BufferGeometry().setFromPoints(slPts);
+  const slLineMat = new THREE.LineBasicMaterial({
+    color: 0x85fff0,
+    transparent: true,
+    opacity: 0.95,
+  });
+  const slOutline = new THREE.Line(slLineGeo, slLineMat);
+  earthMesh.add(slOutline);
+
+  // Center of Sri Lanka (7.87°N, 80.77°E)
   const SL_DIR = latLonToVec3(7.87, 80.77, 1).normalize();
+  const slAnchor = new THREE.Object3D();
+  slAnchor.position.copy(SL_DIR.clone().multiplyScalar(1.005));
+  earthMesh.add(slAnchor);
 
-  // Glowing beacon pin on Sri Lanka
-  const beaconMat = new THREE.MeshBasicMaterial({ color: 0xff6a2b });
-  const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.018, 16, 16), beaconMat);
-  beacon.position.copy(SL_DIR.clone().multiplyScalar(1.018));
-  earthMesh.add(beacon);
-
-  // ── 5. Pop-Up Health Alert Elements (projected over Sri Lanka) ──────────────
-  const ALERTS = [
-    { text: "Lung Cancer",   dx: -54, dy: -46, delay: 0.04, cls: "alert-risk" },
-    { text: "Heart Attack",  dx:  52, dy: -26, delay: 0.18, cls: "alert-danger" },
-    { text: "COPD",          dx: -58, dy:  24, delay: 0.34, cls: "alert-risk" },
-    { text: "Stroke Risk",   dx:  48, dy:  38, delay: 0.48, cls: "alert-warn" },
-    { text: "Oral Cancer",   dx:   0, dy: -76, delay: 0.62, cls: "alert-danger" },
+  // ── 5. iPhone-Style Notification Pop-Ups from Sri Lanka Area ────────────────
+  const NOTIFS = [
+    { icon: "🫁", title: "Lung Cancer Risk",  sub: "Sri Lanka · Smoking Alert", dx: -74, dy: -62, delay: 0.04, cls: "ios-risk" },
+    { icon: "❤️", title: "Heart Attack",      sub: "Sri Lanka · Cardiac Risk",  dx:  68, dy: -32, delay: 0.22, cls: "ios-danger" },
+    { icon: "⚠️", title: "COPD & Bronchitis", sub: "Sri Lanka · Airway Alert",  dx: -70, dy:  44, delay: 0.42, cls: "ios-warn" },
+    { icon: "🧠", title: "Stroke Risk",       sub: "Sri Lanka · Vascular Alert", dx:  64, dy:  56, delay: 0.62, cls: "ios-danger" },
   ];
 
-  const alertEls = ALERTS.map((a) => {
+  const notifEls = NOTIFS.map((n) => {
     const el = document.createElement("div");
-    el.className = `earth-popup-alert ${a.cls}`;
-    el.innerHTML = `<span class="popup-dot"></span><span>${a.text}</span>`;
+    el.className = `ios-notif ${n.cls}`;
+    el.innerHTML = `
+      <div class="ios-notif-icon">${n.icon}</div>
+      <div class="ios-notif-body">
+        <div class="ios-notif-top">
+          <span class="ios-notif-app">SMOKESTUDY</span>
+          <span class="ios-notif-time">now</span>
+        </div>
+        <div class="ios-notif-title">${n.title}</div>
+        <div class="ios-notif-sub">${n.sub}</div>
+      </div>
+    `;
     overlayLayer.appendChild(el);
-    return { el, ...a };
+    return { el, ...n };
   });
 
   const slTag = document.createElement("div");
   slTag.className = "earth-sl-label";
-  slTag.textContent = "SRI LANKA · HEALTH RISK ALERTS";
+  slTag.textContent = "SRI LANKA · SATELLITE VIEW";
   overlayLayer.appendChild(slTag);
 
   function easeInOutCubic(t) {
     return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   }
 
-  // Camera target vectors
-  const farDist = 3.15;
-  const nearDist = 1.48;
-  const startAxis = new THREE.Vector3(0.25, 0.25, 1).normalize();
+  function easeOutBack(t) {
+    const c1 = 1.70158;
+    const c3 = c1 + 1;
+    return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+  }
+
+  // Deep zoom distance so Sri Lanka's real satellite shape is prominent
+  const farDist = 3.65;
+  const nearDist = 1.19;
 
   // ── 6. Main Render Loop ─────────────────────────────────────────────────────
   function animate(now) {
     const elapsed = (now - startTime) % LOOP_MS;
-    const t = elapsed / LOOP_MS; // 0..1
+    const t = elapsed / LOOP_MS;
 
-    // Slowly drift clouds & stars
-    clouds.rotation.y += 0.0005;
-    stars.rotation.y += 0.00015;
+    clouds.rotation.y += 0.0004;
 
-    // Timeline:
-    // 0.00 - 0.32 : Rotating Earth in space
-    // 0.32 - 0.50 : Smooth camera zoom into Sri Lanka
-    // 0.50 - 0.85 : Hover zoomed on Sri Lanka + Pop-up alerts
-    // 0.85 - 1.00 : Smooth zoom back out to space
     let camPos;
     let showAlerts = false;
     let alertP = 0;
 
-    if (t < 0.32) {
-      const p = t / 0.32;
-      const angle = -1.6 + easeInOutCubic(p) * 1.6;
+    if (t < 0.30) {
+      const p = t / 0.30;
+      const angle = -1.7 + easeInOutCubic(p) * 1.7;
       const dir = SL_DIR.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), angle);
       dir.y = THREE.MathUtils.lerp(0.32, SL_DIR.y, easeInOutCubic(p));
       dir.normalize();
       camPos = dir.multiplyScalar(farDist);
-    } else if (t < 0.50) {
-      const p = easeInOutCubic((t - 0.32) / 0.18);
+      clouds.material.opacity = 0.32;
+    } else if (t < 0.48) {
+      const p = easeInOutCubic((t - 0.30) / 0.18);
       const dist = THREE.MathUtils.lerp(farDist, nearDist, p);
       camPos = SL_DIR.clone().multiplyScalar(dist);
-    } else if (t < 0.85) {
+      // Fade clouds slightly as we zoom in so Sri Lanka satellite coast is crystal clear
+      clouds.material.opacity = THREE.MathUtils.lerp(0.32, 0.12, p);
+    } else if (t < 0.86) {
       camPos = SL_DIR.clone().multiplyScalar(nearDist);
+      clouds.material.opacity = 0.12;
       showAlerts = true;
-      alertP = (t - 0.50) / 0.35;
+      alertP = (t - 0.48) / 0.38;
     } else {
-      const p = easeInOutCubic((t - 0.85) / 0.15);
+      const p = easeInOutCubic((t - 0.86) / 0.14);
       const dist = THREE.MathUtils.lerp(nearDist, farDist, p);
-      const angle = p * -1.6;
+      const angle = p * -1.7;
       const dir = SL_DIR.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), angle);
       dir.y = THREE.MathUtils.lerp(SL_DIR.y, 0.32, p);
       dir.normalize();
       camPos = dir.multiplyScalar(dist);
+      clouds.material.opacity = THREE.MathUtils.lerp(0.12, 0.32, p);
     }
 
     camera.position.copy(camPos);
     camera.lookAt(0, 0, 0);
 
-    // Project Sri Lanka 3D position to 2D overlay coordinates
-    const proj = beacon.getWorldPosition(new THREE.Vector3()).project(camera);
+    // Project Sri Lanka center to 2D screen coordinates
+    const proj = slAnchor.getWorldPosition(new THREE.Vector3()).project(camera);
     const w = container.clientWidth;
     const h = container.clientHeight;
     const sx = (proj.x * 0.5 + 0.5) * w;
     const sy = (-proj.y * 0.5 + 0.5) * h;
 
     slTag.style.opacity = showAlerts ? "1" : "0";
-    slTag.style.transform = `translate(${sx}px, ${sy + 58}px) translate(-50%, 0)`;
+    slTag.style.transform = `translate(${sx}px, ${sy + 115}px) translate(-50%, 0)`;
 
-    alertEls.forEach((a) => {
+    notifEls.forEach((n) => {
       if (!showAlerts) {
-        a.el.style.opacity = "0";
-        a.el.style.transform = `translate(${sx}px, ${sy}px) translate(-50%, -50%) scale(0.5)`;
+        n.el.style.opacity = "0";
+        n.el.style.transform = `translate(${sx}px, ${sy}px) translate(-50%, -50%) scale(0.2)`;
         return;
       }
-      const local = Math.max(0, Math.min(1, (alertP - a.delay) / 0.2));
-      const scale = local > 0 ? 0.6 + 0.4 * local : 0;
-      a.el.style.opacity = String(local);
-      a.el.style.transform = `translate(${sx + a.dx}px, ${sy + a.dy}px) translate(-50%, -50%) scale(${scale})`;
+      const local = Math.max(0, Math.min(1, (alertP - n.delay) / 0.2));
+      const pop = local > 0 ? easeOutBack(local) : 0;
+      const curX = sx + n.dx * Math.min(1, local * 1.15);
+      const curY = sy + n.dy * Math.min(1, local * 1.15);
+      n.el.style.opacity = String(Math.min(1, local * 1.4));
+      n.el.style.transform = `translate(${curX}px, ${curY}px) translate(-50%, -50%) scale(${pop})`;
     });
 
     renderer.render(scene, camera);
