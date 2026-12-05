@@ -73,15 +73,15 @@ class Patient(Base):
     smoking_start_year = Column(Integer, nullable=False)
 
     # Optional fields
-    name = Column(String(128), nullable=True)          # optional — never shown publicly
+    name = Column(String(128), nullable=True, index=True)          # optional — never shown publicly
     sex = Column(String(16), nullable=True)
     cigarette_type = Column(String(128), nullable=True)
     height_cm = Column(Float, nullable=True)
     weight_kg = Column(Float, nullable=True)
 
     # System-generated
-    doctor_id = Column(Integer, ForeignKey("users.id"), nullable=False)
-    entered_at = Column(DateTime, default=datetime.utcnow)
+    doctor_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
+    entered_at = Column(DateTime, default=datetime.utcnow, index=True)
 
     # Relationships
     doctor = relationship("User", back_populates="patients")
@@ -123,10 +123,10 @@ class Disease(Base):
     __tablename__ = "diseases"
 
     id = Column(Integer, primary_key=True, index=True)
-    patient_id = Column(Integer, ForeignKey("patients.id"), nullable=False)
-    disease_name = Column(String(256), nullable=False)
+    patient_id = Column(Integer, ForeignKey("patients.id"), nullable=False, index=True)
+    disease_name = Column(String(256), nullable=False, index=True)
     diagnosis_year = Column(Integer, nullable=False)
-    is_cancer = Column(Boolean, default=False)
+    is_cancer = Column(Boolean, default=False, index=True)
 
     patient = relationship("Patient", back_populates="diseases")
 
@@ -159,8 +159,8 @@ class ExtraAnswer(Base):
     __tablename__ = "extra_answers"
 
     id = Column(Integer, primary_key=True, index=True)
-    patient_id = Column(Integer, ForeignKey("patients.id"), nullable=False)
-    question_id = Column(Integer, ForeignKey("extra_questions.id"), nullable=False)
+    patient_id = Column(Integer, ForeignKey("patients.id"), nullable=False, index=True)
+    question_id = Column(Integer, ForeignKey("extra_questions.id"), nullable=False, index=True)
     answer_text = Column(Text, nullable=True)
 
     patient = relationship("Patient", back_populates="extra_answers")
@@ -172,9 +172,9 @@ class AuditLog(Base):
     __tablename__ = "audit_logs"
 
     id = Column(Integer, primary_key=True, index=True)
-    user_id = Column(Integer, ForeignKey("users.id"), nullable=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=True, index=True)
     action = Column(String(64), nullable=False)       # e.g. "view", "create", "update"
     target_type = Column(String(64), nullable=True)   # e.g. "patient"
     target_id = Column(String(64), nullable=True)     # patient_id string
-    timestamp = Column(DateTime, default=datetime.utcnow)
+    timestamp = Column(DateTime, default=datetime.utcnow, index=True)
     detail = Column(Text, nullable=True)
