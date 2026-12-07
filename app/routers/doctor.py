@@ -69,7 +69,7 @@ def add_patient_form(
 # ── Add patient (POST — save to DB) ──────────────────────────────────────────
 
 @router.post("/add-patient")
-def add_patient_submit(
+async def add_patient_submit(
     request: Request,
     current_user: models.User = Depends(require_doctor),
     db: Session = Depends(get_db),
@@ -90,17 +90,19 @@ def add_patient_submit(
     if smoking_start_year > date.today().year:
         errors.append("Smoking start year cannot be in the future.")
 
+    extra_questions = (
+        db.query(models.ExtraQuestion)
+        .filter(models.ExtraQuestion.is_visible == True)
+        .all()
+    )
+
     if errors:
-        extra_questions = (
-            db.query(models.ExtraQuestion)
-            .filter(models.ExtraQuestion.is_visible == True)
-            .all()
-        )
         return templates.TemplateResponse("doctor/add_patient.html", {
             "request": request,
             "user": current_user,
             "errors": errors,
             "extra_questions": extra_questions,
+            "current_year": date.today().year,
         }, status_code=422)
 
     # ── Create patient ────────────────────────────────────────────────────────
@@ -118,6 +120,17 @@ def add_patient_submit(
     db.add(patient)
     db.commit()
     db.refresh(patient)
+
+    # Save answers to dynamic extra questions
+    form_data = await request.form()
+    for q in extra_questions:
+        val = form_data.get(f"extra_{q.id}")
+        if val is not None and str(val).strip() != "":
+            db.add(models.ExtraAnswer(
+                patient_id=patient.id,
+                question_id=q.id,
+                answer_text=str(val).strip(),
+            ))
 
     # Audit log
     log = models.AuditLog(
@@ -235,3 +248,122 @@ def search(
         "results": results,
         "query": q or "",
     })
+
+
+# ── Research Questions (separate view & per-patient questionnaire) ────────────
+
+@router.get("/questions", response_class=HTMLResponse)
+def research_questions_overview(
+    request: Request,
+    current_user: models.User = Depends(require_doctor),
+    db: Session = Depends(get_db),
+):
+    questions = (
+        db.query(models.ExtraQuestion)
+        .filter(models.ExtraQuestion.is_visible == True)
+        .order_by(models.ExtraQuestion.created_at.asc())
+        .all()
+    )
+    patients = (
+        db.query(models.Patient)
+        .filter(models.Patient.doctor_id == current_user.id)
+        .order_by(models.Patient.entered_at.desc())
+        .limit(50)
+        .all()
+    )
+    return templates.TemplateResponse("doctor/questions.html", {
+        "request": request,
+        "user": current_user,
+        "questions": questions,
+        "patients": patients,
+    })
+
+
+@router.get("/patient/{patient_id}/questions", response_class=HTMLResponse)
+def patient_questions_form(
+    patient_id: str,
+    request: Request,
+    saved: Optional[str] = None,
+    current_user: models.User = Depends(require_doctor),
+    db: Session = Depends(get_db),
+):
+    patient = (
+        db.query(models.Patient)
+        .filter(
+            models.Patient.patient_id == patient_id,
+            models.Patient.doctor_id == current_user.id,
+        )
+        .first()
+    )
+    if not patient:
+        raise HTTPException(status_code=404, detail="Patient not found.")
+
+    questions = (
+        db.query(models.ExtraQuestion)
+        .filter(models.ExtraQuestion.is_visible == True)
+        .order_by(models.ExtraQuestion.created_at.asc())
+        .all()
+    )
+    existing_answers = {
+        a.question_id: a.answer_text
+        for a in patient.extra_answers
+    }
+    return templates.TemplateResponse("doctor/patient_questions.html", {
+        "request": request,
+        "user": current_user,
+        "patient": patient,
+        "questions": questions,
+        "existing_answers": existing_answers,
+        "saved": saved == "1",
+    })
+
+
+@router.post("/patient/{patient_id}/questions")
+async def patient_questions_submit(
+    patient_id: str,
+    request: Request,
+    current_user: models.User = Depends(require_doctor),
+    db: Session = Depends(get_db),
+):
+    patient = (
+        db.query(models.Patient)
+        .filter(
+            models.Patient.patient_id == patient_id,
+            models.Patient.doctor_id == current_user.id,
+        )
+        .first()
+    )
+    if not patient:
+        raise HTTPException(status_code=404, detail="Patient not found.")
+
+    questions = (
+        db.query(models.ExtraQuestion)
+        .filter(models.ExtraQuestion.is_visible == True)
+        .all()
+    )
+    form_data = await request.form()
+
+    existing_map = {a.question_id: a for a in patient.extra_answers}
+    for q in questions:
+        val = form_data.get(f"extra_{q.id}")
+        clean_val = str(val).strip() if val is not None else ""
+        if q.id in existing_map:
+            existing_map[q.id].answer_text = clean_val or None
+        elif clean_val:
+            db.add(models.ExtraAnswer(
+                patient_id=patient.id,
+                question_id=q.id,
+                answer_text=clean_val,
+            ))
+
+    db.add(models.AuditLog(
+        user_id=current_user.id,
+        action="update",
+        target_type="patient_questions",
+        target_id=patient.patient_id,
+    ))
+    db.commit()
+    return RedirectResponse(
+        url=f"/doctor/patient/{patient_id}/questions?saved=1",
+        status_code=302,
+    )

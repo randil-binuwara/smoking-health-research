@@ -3,8 +3,15 @@
 
 {% block content %}
 <div class="page-header">
-    <h1>Patient <code>{{ patient.patient_id }}</code></h1>
-    <a href="/doctor/" class="btn btn-outline">← Dashboard</a>
+    <div>
+        <h1>Patient <code>{{ patient.patient_id }}</code></h1>
+        <p class="text-muted">Switch between Patient Details and ML Research Questions.</p>
+    </div>
+    <div class="header-actions">
+        <a href="/doctor/patient/{{ patient.patient_id }}" class="btn btn-sm">👤 Patient Details</a>
+        <a href="/doctor/patient/{{ patient.patient_id }}/questions" class="btn btn-sm btn-outline">📋 Research Questions</a>
+        <a href="/doctor/" class="btn btn-sm btn-outline">← Dashboard</a>
+    </div>
 </div>
 
 <!-- Computed stats banner -->

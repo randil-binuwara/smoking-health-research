@@ -167,3 +167,50 @@ def toggle_question_required(
     q.is_required = not q.is_required
     db.commit()
     return RedirectResponse(url="/admin/questions", status_code=302)
+
+
+# ── Patient records (view & delete — Admin only) ─────────────────────────────
+
+@router.get("/patients", response_class=HTMLResponse)
+def list_patients(
+    request: Request,
+    current_user: models.User = Depends(require_admin),
+    db: Session = Depends(get_db),
+):
+    patients = (
+        db.query(models.Patient)
+        .order_by(models.Patient.entered_at.desc())
+        .limit(200)
+        .all()
+    )
+    return templates.TemplateResponse("admin/patients.html", {
+        "request": request,
+        "user": current_user,
+        "patients": patients,
+    })
+
+
+@router.post("/patients/{patient_id}/delete")
+def delete_patient(
+    patient_id: str,
+    current_user: models.User = Depends(require_admin),
+    db: Session = Depends(get_db),
+):
+    patient = (
+        db.query(models.Patient)
+        .filter(models.Patient.patient_id == patient_id)
+        .first()
+    )
+    if not patient:
+        raise HTTPException(status_code=404, detail="Patient not found.")
+
+    db.delete(patient)
+    db.add(models.AuditLog(
+        user_id=current_user.id,
+        action="delete",
+        target_type="patient",
+        target_id=patient_id,
+        detail=f"Deleted by admin '{current_user.username}'",
+    ))
+    db.commit()
+    return RedirectResponse(url="/admin/patients", status_code=302)

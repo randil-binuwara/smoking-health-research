@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Patient Records (Admin) — Smoking Research{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Patient Records</h1>
+        <p class="text-muted">Only administrators can view all recorded entries and permanently delete patient records.</p>
+    </div>
+    <div class="header-actions">
+        <a href="/admin/" class="btn btn-outline">← Admin Dashboard</a>
+        <a href="/admin/questions" class="btn btn-outline">📋 Manage Questions</a>
+    </div>
+</div>
+
+<section class="card">
+    <h2>Recorded Patients ({{ patients | length }})</h2>
+    {% if patients %}
+    <table class="data-table" id="admin-patients-table">
+        <thead>
+            <tr>
+                <th>Patient ID</th>
+                <th>Recorded By</th>
+                <th>Birth Year</th>
+                <th>Smoking Start</th>
+                <th>Diseases</th>
+                <th>Entered</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in patients %}
+            <tr>
+                <td><code>{{ p.patient_id }}</code></td>
+                <td>{{ p.doctor.username if p.doctor else "—" }}</td>
+                <td>{{ p.birthday.year }}</td>
+                <td>{{ p.smoking_start_year }}</td>
+                <td>{{ p.diseases | length }}</td>
+                <td>{{ p.entered_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td>
+                    <form method="post" action="/admin/patients/{{ p.patient_id }}/delete"
+                          style="display:inline"
+                          onsubmit="return confirm('Permanently delete patient {{ p.patient_id }} and all their disease/question records? This cannot be undone.')">
+                        <button type="submit" class="btn btn-sm btn-danger" id="delete-{{ p.patient_id }}">
+                            Delete
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="text-muted">No patient records found in the database.</p>
+    {% endif %}
+</section>
+{% endblock %}

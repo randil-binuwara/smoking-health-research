@@ -6,7 +6,27 @@
     <h1>Welcome, Dr. {{ user.username }}</h1>
     <div class="header-actions">
         <a href="/doctor/add-patient" class="btn" id="add-patient-btn">+ Add New Patient</a>
-        <a href="/doctor/search" class="btn btn-outline" id="search-btn">🔍 Search Patients</a>
+        <a href="/doctor/questions" class="btn btn-outline" id="questions-nav-btn">📋 Research Questions</a>
+        <a href="/doctor/search" class="btn btn-outline" id="search-btn">🔍 Patient Details / Search</a>
+    </div>
+</div>
+
+<!-- Separate Quick Navigation: Patient Details vs Research Questions -->
+<div class="stats-row">
+    <div class="card" style="margin-bottom:0">
+        <h3>👤 Patient Details</h3>
+        <p class="text-muted">View recorded patient profiles, BMI, smoking history, and disease diagnoses.</p>
+        <div class="header-actions mt-2">
+            <a href="/doctor/search" class="btn btn-sm">Open Patient Search</a>
+            <a href="/doctor/add-patient" class="btn btn-sm btn-outline">+ New Patient</a>
+        </div>
+    </div>
+    <div class="card" style="margin-bottom:0">
+        <h3>📋 ML Research Questions</h3>
+        <p class="text-muted">View the active ML questionnaire or jump directly to answer questions for a patient.</p>
+        <div class="header-actions mt-2">
+            <a href="/doctor/questions" class="btn btn-sm">Go to Questions</a>
+        </div>
     </div>
 </div>
 
@@ -34,7 +54,10 @@
                 <td>{{ p.bmi if p.bmi else "—" }}</td>
                 <td>{{ p.diseases | length }}</td>
                 <td>{{ p.entered_at.strftime('%Y-%m-%d') }}</td>
-                <td><a href="/doctor/patient/{{ p.patient_id }}" class="btn btn-sm">View</a></td>
+                <td>
+                    <a href="/doctor/patient/{{ p.patient_id }}" class="btn btn-sm">Patient Details</a>
+                    <a href="/doctor/patient/{{ p.patient_id }}/questions" class="btn btn-sm btn-outline">Questions</a>
+                </td>
             </tr>
             {% endfor %}
         </tbody>

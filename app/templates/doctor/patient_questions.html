@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}{{ patient.patient_id }} — Research Questions{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Questions for <code>{{ patient.patient_id }}</code></h1>
+        <p class="text-muted">Record or update ML research questionnaire answers for this patient.</p>
+    </div>
+    <div class="header-actions">
+        <a href="/doctor/patient/{{ patient.patient_id }}" class="btn btn-sm btn-outline">👤 Patient Details</a>
+        <a href="/doctor/patient/{{ patient.patient_id }}/questions" class="btn btn-sm">📋 Research Questions</a>
+        <a href="/doctor/questions" class="btn btn-sm btn-outline">All Questions</a>
+    </div>
+</div>
+
+{% if saved %}
+<div class="notice notice-success">
+    ✅ Research question answers saved for <code>{{ patient.patient_id }}</code>.
+</div>
+{% endif %}
+
+<section class="card">
+    {% if questions %}
+    <form method="post" action="/doctor/patient/{{ patient.patient_id }}/questions">
+        {% for q in questions %}
+        <div class="form-group">
+            <label for="extra_{{ q.id }}">
+                {{ loop.index }}. {{ q.question_text }}
+                {% if q.is_required %}<span class="required">*</span>{% endif %}
+            </label>
+            {% set cur = existing_answers.get(q.id, '') or '' %}
+            {% if q.answer_type.value == 'yesno' %}
+                <select id="extra_{{ q.id }}" name="extra_{{ q.id }}" {% if q.is_required %}required{% endif %}>
+                    <option value="">— Select —</option>
+                    <option value="Yes" {% if cur == 'Yes' %}selected{% endif %}>Yes</option>
+                    <option value="No" {% if cur == 'No' %}selected{% endif %}>No</option>
+                </select>
+            {% elif q.answer_type.value == 'number' %}
+                <input type="number" id="extra_{{ q.id }}" name="extra_{{ q.id }}" value="{{ cur }}"
+                       {% if q.is_required %}required{% endif %}>
+            {% else %}
+                <input type="text" id="extra_{{ q.id }}" name="extra_{{ q.id }}" value="{{ cur }}"
+                       {% if q.is_required %}required{% endif %}>
+            {% endif %}
+        </div>
+        {% endfor %}
+
+        <div class="form-actions">
+            <button type="submit" class="btn">Save Question Answers</button>
+            <a href="/doctor/patient/{{ patient.patient_id }}" class="btn btn-outline">Go to Patient Details</a>
+        </div>
+    </form>
+    {% else %}
+    <p class="text-muted">No active questions configured.</p>
+    {% endif %}
+</section>
+{% endblock %}
