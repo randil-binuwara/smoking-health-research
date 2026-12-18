@@ -4,6 +4,9 @@
 {% block content %}
 <div class="page-header">
     <h1>Statistician Dashboard</h1>
+    <div class="header-actions">
+        <a href="/health-effects" class="btn btn-outline" id="cdc-article-btn">Tobacco Health Guide</a>
+    </div>
 </div>
 
 <div class="stats-row">
@@ -28,19 +31,19 @@
 
     <div class="download-grid">
         <div class="download-card">
-            <h3>📄 Patients CSV</h3>
+            <h3>Patients CSV</h3>
             <p>Patient ID, birth year, sex, smoking start year, age, years smoked, BMI.</p>
             <a href="/statistician/download/patients.csv"
                class="btn" id="download-patients">Download patients.csv</a>
         </div>
         <div class="download-card">
-            <h3>📄 Diseases CSV</h3>
+            <h3>Diseases CSV</h3>
             <p>Patient ID, disease name, year diagnosed, cancer flag, age at diagnosis, years smoked before diagnosis.</p>
             <a href="/statistician/download/diseases.csv"
                class="btn" id="download-diseases">Download diseases.csv</a>
         </div>
         <div class="download-card">
-            <h3>📄 Extra Answers CSV</h3>
+            <h3>Extra Answers CSV</h3>
             <p>Patient ID, extra question text, and the patient's answer.</p>
             <a href="/statistician/download/extra_answers.csv"
                class="btn" id="download-extra">Download extra_answers.csv</a>
@@ -48,8 +51,15 @@
     </div>
 
     <div class="notice notice-warning mt-2">
-        ⚠️ These files contain research data. Please store them securely and handle them
-        according to your ethics approval and Sri Lanka's Personal Data Protection Act.
+        <svg class="notice-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+        <div>
+            These files contain research data. Please store them securely and handle them
+            according to your ethics approval and Sri Lanka's Personal Data Protection Act.
+        </div>
     </div>
 </section>
 {% endblock %}

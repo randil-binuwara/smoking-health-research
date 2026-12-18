@@ -8,15 +8,15 @@
         <p class="text-muted">Record or update ML research questionnaire answers for this patient.</p>
     </div>
     <div class="header-actions">
-        <a href="/doctor/patient/{{ patient.patient_id }}" class="btn btn-sm btn-outline">👤 Patient Details</a>
-        <a href="/doctor/patient/{{ patient.patient_id }}/questions" class="btn btn-sm">📋 Research Questions</a>
+        <a href="/doctor/patient/{{ patient.patient_id }}" class="btn btn-sm btn-outline">Patient Details</a>
+        <a href="/doctor/patient/{{ patient.patient_id }}/questions" class="btn btn-sm">Research Questions</a>
         <a href="/doctor/questions" class="btn btn-sm btn-outline">All Questions</a>
     </div>
 </div>
 
 {% if saved %}
 <div class="notice notice-success">
-    ✅ Research question answers saved for <code>{{ patient.patient_id }}</code>.
+    Research question answers saved for <code>{{ patient.patient_id }}</code>.
 </div>
 {% endif %}
 

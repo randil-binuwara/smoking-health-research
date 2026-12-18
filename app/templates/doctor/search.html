@@ -23,6 +23,7 @@
 
     {% if query %}
         {% if results %}
+        <div class="table-wrap">
         <table class="data-table" id="search-results-table">
             <thead>
                 <tr>
@@ -45,6 +46,7 @@
                 {% endfor %}
             </tbody>
         </table>
+        </div>
         {% else %}
         <p class="text-muted">No patients found matching "<strong>{{ query }}</strong>".</p>
         {% endif %}

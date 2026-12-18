@@ -11,7 +11,7 @@
     <h2>Add a New Question</h2>
     <form method="post" action="/admin/questions/add" id="add-question-form">
         <div class="form-row">
-            <div class="form-group" style="flex:2">
+            <div class="form-group" style="flex: 2 1 320px">
                 <label for="question_text">Question Text <span class="required">*</span></label>
                 <input type="text" id="question_text" name="question_text" required
                        placeholder="e.g. Does the patient live in a rural area?">
@@ -38,6 +38,7 @@
 <section class="card">
     <h2>Existing Questions</h2>
     {% if questions %}
+    <div class="table-wrap">
     <table class="data-table" id="questions-table">
         <thead>
             <tr>
@@ -52,7 +53,7 @@
             {% for q in questions %}
             <tr>
                 <td>{{ q.question_text }}</td>
-                <td>{{ q.answer_type.value }}</td>
+                <td><span class="badge">{{ q.answer_type.value }}</span></td>
                 <td>
                     <form method="post" action="/admin/questions/{{ q.id }}/toggle-required" style="display:inline">
                         <button type="submit" class="btn btn-sm btn-{{ 'green' if q.is_required else 'outline' }}"
@@ -74,6 +75,7 @@
             {% endfor %}
         </tbody>
     </table>
+    </div>
     {% else %}
     <p class="text-muted">No extra questions yet. Add one above.</p>
     {% endif %}

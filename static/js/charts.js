@@ -4,14 +4,24 @@
  * Auto-refreshes every 5 minutes.
  */
 
-const REFRESH_MS = 5 * 60 * 1000;   // 5 minutes
+const REFRESH_MS = 5 * 60 * 1000; // 5 minutes
 
-// Chart.js global defaults for SLIoT-inspired deep abyssal theme
-Chart.defaults.color = "#94b8bd";
-Chart.defaults.borderColor = "rgba(58, 143, 151, 0.22)";
+// Chart.js global defaults for clean light editorial theme
+Chart.defaults.color = "#5e5e72";
+Chart.defaults.borderColor = "#efe5e6";
 Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
 
-const PALETTE = ["#85fff0", "#ff6a2b", "#73dabe", "#3a8f97", "#60a5fa"];
+const PALETTE = ["#e56b6f", "#c8434a", "#f29b9b", "#f59e0b", "#64748b"];
+
+const TOOLTIP_STYLE = {
+  backgroundColor: "#ffffff",
+  titleColor: "#18181f",
+  bodyColor: "#5e5e72",
+  borderColor: "#efe5e6",
+  borderWidth: 1,
+  padding: 10,
+  displayColors: true,
+};
 
 let cancerChart = null;
 let diseasesChart = null;
@@ -33,7 +43,7 @@ async function fetchAndRender() {
 
 function renderCancerChart(buckets) {
   const labels = Object.keys(buckets || {});
-  const values = labels.map((k) => buckets[k]);        // null = hidden
+  const values = labels.map((k) => buckets[k]); // null = hidden
   const displayValues = values.map((v) => (v === null ? 0 : v));
   const colors = labels.map((_, i) => PALETTE[i % PALETTE.length]);
 
@@ -59,6 +69,7 @@ function renderCancerChart(buckets) {
       plugins: {
         legend: { display: false },
         tooltip: {
+          ...TOOLTIP_STYLE,
           callbacks: {
             label: (tooltipCtx) => {
               const raw = values[tooltipCtx.dataIndex];
@@ -73,7 +84,7 @@ function renderCancerChart(buckets) {
           beginAtZero: false,
           min: 30,
           title: { display: true, text: "Average age at diagnosis (years)" },
-          grid: { color: "rgba(28, 34, 39, 0.85)" },
+          grid: { color: "#f6ecec" },
         },
         x: {
           title: { display: true, text: "Years smoked before diagnosis" },
@@ -107,11 +118,12 @@ function renderTopDiseasesChart(topDiseases) {
       }],
     },
     options: {
-      indexAxis: "y",    // horizontal bar chart
+      indexAxis: "y", // horizontal bar chart
       responsive: true,
       plugins: {
         legend: { display: false },
         tooltip: {
+          ...TOOLTIP_STYLE,
           callbacks: {
             label: (tooltipCtx) => ` ${tooltipCtx.raw} cases recorded`,
           },
@@ -120,7 +132,7 @@ function renderTopDiseasesChart(topDiseases) {
       scales: {
         x: {
           title: { display: true, text: "Number of patients" },
-          grid: { color: "rgba(28, 34, 39, 0.85)" },
+          grid: { color: "#f6ecec" },
         },
         y: { grid: { display: false } },
       },

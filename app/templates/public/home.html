@@ -1,98 +1,141 @@
 {% extends "base.html" %}
-{% block title %}SmokeStudy.lk — Smoking &amp; Health Research{% endblock %}
-{% block meta_description %}Learn about our smoking and health research project, see aggregate anonymous statistics and live graphs.{% endblock %}
+{% block title %}SmokeStudy.lk — Danger of Smoking &amp; Health Research{% endblock %}
+{% block meta_description %}Learn about our smoking and health research project in Sri Lanka, see aggregate anonymous statistics, awareness media, and live clinical graphs.{% endblock %}
 
 {% block content %}
-<!-- Hero Stage with Glowing Human Lungs "Planet" Centerpiece -->
+<!-- Hero Stage (Clean White Editorial + Lung Illustration) -->
 <section class="hero-stage hero-split">
-    <div class="hero-content hero-left">
-        <div class="hero-pill">
-            <span class="hero-pill-dot" aria-hidden="true"></span>
-            Sri Lanka &middot; Anonymous Clinical Research
-        </div>
-        <h1>
-            Smoking &amp; Health<br>
-            <span class="hero-gradient-text">Research Portal</span>
+    <div class="hero-left">
+        <h1 class="hero-title">
+            DANGER OF
+            <span class="hero-title-accent">SMOKING</span>
         </h1>
         <p class="hero-sub">
-            Studying statistical associations between smoking duration and disease onset
-            through anonymised clinical records — built for doctors, statisticians, and public transparency.
+            An anonymous clinical research portal in Sri Lanka studying statistical associations
+            between smoking duration and disease onset &mdash; built for doctors, statisticians, and public transparency.
         </p>
-        <div class="hero-cta-row hero-cta-left">
-            <a href="#graphs" class="btn btn-primary">Explore Live Graphs &darr;</a>
-            <a href="#how" class="btn btn-outline">How It Works</a>
+        <div class="hero-cta-row">
+            <a href="#graphs" class="btn btn-pill-outline">Explore Live Graphs</a>
+            <a href="/health-effects" class="btn btn-outline" id="read-health-article-btn">Read CDC Health Guide</a>
+            <a href="#how" class="hero-text-link">How it works &rarr;</a>
         </div>
     </div>
 
-    <!-- Realistic 3D Earth -> Zoom into Sri Lanka -> Disease Alerts Loop -->
-    <div class="lung-planet-wrap" aria-hidden="true">
-        <div class="lung-planet-glow"></div>
-        <div id="earthGlobeStage" class="earth-globe-stage">
-            <div id="earthAlertOverlay" class="earth-alert-overlay"></div>
+    <div class="hero-visual">
+        <div id="clinicalLungViewer" class="clinical-viewer-card">
+            <div id="clinicalStage" class="clinical-stage" aria-label="Interactive clinical lung comparison showing healthy baseline tissue versus chronic tobacco-smoke pathology">
+                <img src="/static/images/lungs-clinical-healthy.jpg"
+                     alt="Healthy human lungs baseline anatomical specimen"
+                     class="clinical-img clinical-img-base">
+                <img src="/static/images/lungs-clinical-smoker.jpg"
+                     alt="Chronic smoking anthracotic lung pathology comparison"
+                     class="clinical-img clinical-img-smoker"
+                     id="clinicalSmokerLayer">
+                <div id="clinicalSplitDivider" class="clinical-divider" hidden>
+                    <span class="clinical-divider-handle" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </span>
+                </div>
+            </div>
+
+            <div class="clinical-readout">
+                <div class="clinical-readout-col">
+                    <span class="clinical-readout-title">Healthy Reference</span>
+                    <span class="clinical-readout-sub">Baseline alveolar elasticity</span>
+                </div>
+                <div class="clinical-readout-col clinical-readout-right">
+                    <span class="clinical-readout-title" id="clinicalExposureLabel">20 yrs Exposure</span>
+                    <span class="clinical-readout-sub" id="clinicalPathologyStatus">Severe anthracotic tar deposition &amp; reduced compliance</span>
+                </div>
+            </div>
+
+            <div class="hero-3d-bar" aria-label="Clinical specimen view controls">
+                <div class="hero-3d-toggle" role="group" aria-label="Comparison mode">
+                    <button type="button" class="hero-3d-mode-btn active" data-clinical-mode="progression">Exposure Progression</button>
+                    <button type="button" class="hero-3d-mode-btn" data-clinical-mode="split">Split Compare</button>
+                </div>
+                <label class="hero-3d-slider-wrap" for="smokingYearsSlider">
+                    <span class="hero-3d-slider-label">Years Smoked: <strong id="smokingYearsVal">20 yrs</strong></span>
+                    <input type="range" id="smokingYearsSlider" min="0" max="30" value="20" step="1" aria-label="Simulate years smoked">
+                </label>
+            </div>
         </div>
     </div>
 </section>
 
-<!-- Animated Totals Cards -->
-<div class="stats-row reveal">
-    <div class="stat-card">
+<!-- Unboxed Totals Strip -->
+<div class="stats-strip reveal">
+    <div class="stat-item">
         <span class="stat-num" data-count="{{ total_patients | default(0) }}">{{ total_patients | default(0) }}</span>
         <span class="stat-label">Patients Recorded</span>
     </div>
-    <div class="stat-card accent">
+    <div class="stat-item accent">
         <span class="stat-num" data-count="{{ total_cancer | default(0) }}">{{ total_cancer | default(0) }}</span>
         <span class="stat-label">Cancer Cases Recorded</span>
     </div>
-    <div class="stat-card">
+    <div class="stat-item">
         <span class="stat-num">&ge; 5</span>
         <span class="stat-label">Privacy Group Threshold</span>
     </div>
 </div>
 
-<!-- Continuous Moving Marquee Strip -->
-<div class="ticker-wrap" aria-label="Research principles">
-    <div class="ticker-track">
-        <span class="ticker-item"><span class="ticker-dot"></span> Anonymous Patient IDs</span>
-        <span class="ticker-item"><span class="ticker-dot"></span> Privacy Threshold &ge; 5 Cases</span>
-        <span class="ticker-item"><span class="ticker-dot"></span> Statistical Associations Only</span>
-        <span class="ticker-item"><span class="ticker-dot"></span> Not Medical Advice</span>
-        <span class="ticker-item"><span class="ticker-dot"></span> 5-Minute Live Refresh</span>
-        <span class="ticker-item"><span class="ticker-dot"></span> Role-Based Access Control</span>
-        <!-- Duplicate set for seamless infinite loop -->
-        <span class="ticker-item"><span class="ticker-dot"></span> Anonymous Patient IDs</span>
-        <span class="ticker-item"><span class="ticker-dot"></span> Privacy Threshold &ge; 5 Cases</span>
-        <span class="ticker-item"><span class="ticker-dot"></span> Statistical Associations Only</span>
-        <span class="ticker-item"><span class="ticker-dot"></span> Not Medical Advice</span>
-        <span class="ticker-item"><span class="ticker-dot"></span> 5-Minute Live Refresh</span>
-        <span class="ticker-item"><span class="ticker-dot"></span> Role-Based Access Control</span>
-    </div>
+<!-- Static Research Principles Bar -->
+<div class="principles-bar" aria-label="Research principles">
+    <span class="principle-item"><span class="principle-dot" aria-hidden="true"></span> Anonymous Patient IDs</span>
+    <span class="principle-item"><span class="principle-dot" aria-hidden="true"></span> Privacy Threshold &ge; 5 Cases</span>
+    <span class="principle-item"><span class="principle-dot" aria-hidden="true"></span> Statistical Associations Only</span>
+    <span class="principle-item"><span class="principle-dot" aria-hidden="true"></span> Not Medical Advice</span>
+    <span class="principle-item"><span class="principle-dot" aria-hidden="true"></span> 5-Minute Live Refresh</span>
+    <span class="principle-item"><span class="principle-dot" aria-hidden="true"></span> Role-Based Access Control</span>
 </div>
 
-<!-- 01 · Graphs & Awareness Visual Section -->
+<!-- Live Research Graphs & Respiratory Video Showcase -->
 <section class="section-block reveal" id="graphs">
-    <div class="section-eyebrow">01 &middot; Combined Public Data</div>
-    <h2 class="section-title">Live Research Graphs &amp; Lung Impact Visual</h2>
+    <div class="section-eyebrow">Combined Public Data</div>
+    <h2 class="section-title">Live Research Graphs &amp; Lung Impact</h2>
     <p class="section-sub">
-        Watch how smoke affects lung function over time while exploring the live statistical graphs below.
+        Explore live aggregate clinical graphs below alongside the respiratory impact visual.
         Graphs refresh automatically every 5 minutes; any group with fewer than 5 cases is hidden.
     </p>
 
+    <div class="chart-grid">
+        <div class="chart-box reveal reveal-delay-1">
+            <h3>Average Age at Cancer Diagnosis by Years Smoked</h3>
+            <canvas id="cancerAgeChart"></canvas>
+            <p class="chart-note">Only cancers diagnosed after smoking started are included.</p>
+        </div>
+        <div class="chart-box reveal reveal-delay-2">
+            <h3>Top 10 Most Common Recorded Diseases</h3>
+            <canvas id="topDiseasesChart"></canvas>
+            <p class="chart-note">Diseases with fewer than 5 total cases are omitted.</p>
+        </div>
+    </div>
+
     <!-- Portrait-Mode Video Awareness Showcase -->
-    <div class="video-awareness-card portrait-showcase reveal">
+    <div class="portrait-showcase reveal">
         <div class="portrait-video-col">
-            <div class="portrait-video-frame">
-                <video autoplay loop muted playsinline controls preload="metadata">
-                    <source src="/static/videos/smoking_web_v1.mp4" type="video/mp4">
-                    Your browser does not support HTML5 video playback.
-                </video>
+            <div class="video-media-card">
+                <div class="video-media-header">
+                    <span class="video-media-title"><span class="brand-dot" aria-hidden="true"></span> Respiratory Impact</span>
+                    <span class="video-media-tag">Visual Loop</span>
+                </div>
+                <div class="portrait-video-frame">
+                    <video autoplay loop muted playsinline controls preload="metadata">
+                        <source src="/static/videos/smoking_web_v1.mp4" type="video/mp4">
+                        Your browser does not support HTML5 video playback.
+                    </video>
+                </div>
+                <p class="video-media-caption">Inhaled smoke pathway through the trachea and lungs</p>
             </div>
         </div>
 
         <div class="portrait-info-col">
-            <span class="loop-badge">
-                <span class="hero-pill-dot" aria-hidden="true"></span>
-                Auto-Loop Awareness Video
-            </span>
+            <div class="section-eyebrow">Awareness Loop</div>
             <h3>How Smoking Impacts Lung Health</h3>
             <p class="text-muted">
                 This visual loop illustrates how inhaled smoke travels through the respiratory tract,
@@ -111,75 +154,110 @@
                     <span class="point-tag">02</span>
                     <div>
                         <strong>Cumulative Duration Matters</strong>
-                        <p>Longer smoking duration before diagnosis is tracked in the 0–9, 10–19, 20–29, and 30+ year groups below.</p>
+                        <p>Longer smoking duration before diagnosis is tracked in the 0–9, 10–19, 20–29, and 30+ year groups above.</p>
                     </div>
                 </div>
                 <div class="awareness-point">
                     <span class="point-tag">03</span>
                     <div>
                         <strong>Real Clinical Patterns</strong>
-                        <p>Compare this biological impact with the anonymous patient statistics rendered in the live charts below.</p>
+                        <p>Compare this biological impact with the anonymous patient statistics rendered in the live charts.</p>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+</section>
 
-    <div class="chart-grid">
-        <div class="chart-box reveal reveal-delay-1">
-            <h3>Average Age at Cancer Diagnosis by Years Smoked</h3>
-            <canvas id="cancerAgeChart"></canvas>
-            <p class="chart-note">Only cancers diagnosed after smoking started are included.</p>
+<!-- Regional Clinical Focus (3D Sri Lanka Globe) -->
+<section class="section-block reveal" id="regional">
+    <div class="regional-showcase">
+        <div class="regional-info">
+            <div class="section-eyebrow">Sri Lanka Clinical Focus</div>
+            <h2 class="section-title">Tracking Smoking-Related Health Risks</h2>
+            <p class="section-sub" style="margin-bottom: 1.5rem;">
+                Participating clinicians record anonymous diagnostic histories across four primary
+                cardiopulmonary and vascular risk areas linked to long-term tobacco exposure.
+            </p>
+            <ul class="regional-risk-list">
+                <li>
+                    <strong>Lung Cancer</strong>
+                    <span>High risk linked to cumulative smoking years</span>
+                </li>
+                <li>
+                    <strong>Cardiovascular Disease</strong>
+                    <span>Coronary and arterial strain across age groups</span>
+                </li>
+                <li>
+                    <strong>COPD &amp; Airway Damage</strong>
+                    <span>Chronic bronchitis and emphysema progression</span>
+                </li>
+                <li>
+                    <strong>Stroke Risk</strong>
+                    <span>Vascular risk rising with smoking duration</span>
+                </li>
+            </ul>
+            <p class="mt-2">
+                <a href="/health-effects" class="hero-text-link">Read full CDC tobacco &amp; health evidence &rarr;</a>
+            </p>
         </div>
-        <div class="chart-box reveal reveal-delay-2">
-            <h3>Top 10 Most Common Recorded Diseases</h3>
-            <canvas id="topDiseasesChart"></canvas>
-            <p class="chart-note">Diseases with fewer than 5 total cases are omitted.</p>
+
+        <div class="regional-globe-col" aria-hidden="true">
+            <div id="earthGlobeStage" class="earth-globe-stage">
+                <div id="earthAlertOverlay" class="earth-alert-overlay"></div>
+            </div>
         </div>
     </div>
 </section>
 
-<!-- 02 · How It Works -->
+<!-- How It Works -->
 <section class="section-block reveal" id="how">
-    <div class="section-eyebrow">02 &middot; Research Workflow</div>
+    <div class="section-eyebrow">Research Workflow</div>
     <h2 class="section-title">How This Research Works</h2>
     <p class="section-sub">
         Every record follows a strict privacy-first pipeline from clinical entry to public aggregation.
     </p>
 
     <div class="steps-grid">
-        <div class="card step-card reveal reveal-delay-1">
-            <span class="step-num">STEP 01</span>
+        <div class="step-card reveal reveal-delay-1">
+            <span class="step-num">01</span>
             <h3>Clinical Data Entry</h3>
-            <p class="text-muted">Authorised doctors record smoking history, birth date, and diagnosed diseases using a validated form.</p>
+            <p>Authorised doctors record smoking history, birth date, and diagnosed diseases using a validated form.</p>
         </div>
-        <div class="card step-card reveal reveal-delay-2">
-            <span class="step-num">STEP 02</span>
+        <div class="step-card reveal reveal-delay-2">
+            <span class="step-num">02</span>
             <h3>Random Patient IDs</h3>
-            <p class="text-muted">Each patient receives a random non-guessable ID (e.g. <code>PT-72ZFFSQM</code>). Names are never exposed publicly.</p>
+            <p>Each patient receives a random non-guessable ID (e.g. <code>PT-72ZFFSQM</code>). Names are never exposed publicly.</p>
         </div>
-        <div class="card step-card reveal reveal-delay-3">
-            <span class="step-num">STEP 03</span>
+        <div class="step-card reveal reveal-delay-3">
+            <span class="step-num">03</span>
             <h3>Automatic Metrics</h3>
-            <p class="text-muted">Age, years smoked, age at diagnosis, and BMI are calculated consistently on the server.</p>
+            <p>Age, years smoked, age at diagnosis, and BMI are calculated consistently on the server.</p>
         </div>
-        <div class="card step-card reveal reveal-delay-4">
-            <span class="step-num">STEP 04</span>
+        <div class="step-card reveal reveal-delay-4">
+            <span class="step-num">04</span>
             <h3>Anonymous Exports</h3>
-            <p class="text-muted">Statisticians download CSV datasets with birth year only — zero names, full birthdays, or doctor IDs.</p>
+            <p>Statisticians download CSV datasets with birth year only &mdash; zero names, full birthdays, or doctor IDs.</p>
         </div>
     </div>
 
     <div class="notice notice-warning mt-2">
-        &#9888;&#65039; <strong>Important Notice:</strong> The graphs on this page show statistical <em>associations</em> in anonymous research data.
-        They do <strong>not</strong> prove that smoking caused any specific person's disease, and this website is <strong>not</strong> medical advice.
-        Please consult a qualified doctor for personal health guidance.
+        <svg class="notice-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+        <div>
+            <strong>Important Notice:</strong> The graphs on this page show statistical <em>associations</em> in anonymous research data.
+            They do <strong>not</strong> prove that smoking caused any specific person's disease, and this website is <strong>not</strong> medical advice.
+            Please consult a qualified doctor for personal health guidance.
+        </div>
     </div>
 </section>
 
-<!-- 03 · FAQ -->
+<!-- FAQ -->
 <section class="section-block reveal" id="faq">
-    <div class="section-eyebrow">03 &middot; Questions &amp; Answers</div>
+    <div class="section-eyebrow">Questions &amp; Answers</div>
     <h2 class="section-title">Frequently Asked Questions</h2>
 
     <div class="faq-list">
@@ -204,12 +282,12 @@
     </div>
 </section>
 
-<!-- 04 · Privacy, Credits & Technical Support -->
+<!-- Privacy, Credits & Technical Support -->
 <section class="section-block reveal" id="contact">
-    <div class="card text-center">
-        <div class="section-eyebrow">04 &middot; Privacy, Credits &amp; Support</div>
+    <div class="privacy-band">
+        <div class="section-eyebrow">Privacy, Credits &amp; Support</div>
         <h2 class="section-title">Protected by Design</h2>
-        <p class="section-sub" style="margin-inline: auto;">
+        <p class="section-sub">
             Built with role-based access control, salted password hashing, 8-hour session expiry, and audit logging,
             aligned with Sri Lanka's Personal Data Protection Act (PDPA).
         </p>
@@ -221,13 +299,13 @@
                 <span class="text-muted">Undergraduate, MBBS &middot; University of Colombo</span>
             </div>
             <div class="credit-box">
-                <span class="credit-role">Website By</span>
+                <span class="credit-role">Support</span>
                 <strong>Randil Binuwara</strong>
-                <span class="text-muted">Undergraduate, BSc (Hons) Electronics &amp; Computer Science &middot; University of Kelaniya</span>
+                <span class="text-muted">Technical Support</span>
             </div>
         </div>
 
-        <div class="hero-cta-row mt-2">
+        <div class="hero-cta-row">
             <a href="/auth/login" class="btn btn-primary">Staff Login Portal &rarr;</a>
             <a href="https://wa.me/94768098035?text=Hello%2C%20I%20have%20a%20technical%20issue%20with%20SmokeStudy.lk"
                target="_blank"
@@ -246,7 +324,10 @@
 
 {% block scripts %}
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="/static/js/hero_lungs_clinical.js"></script>
+<script src="/static/js/d3-array.min.js"></script>
+<script src="/static/js/d3-geo.min.js"></script>
+<script src="/static/js/topojson-client.min.js"></script>
 <script src="/static/js/charts.js"></script>
 <script src="/static/js/earth_srilanka_loop.js"></script>
 {% endblock %}

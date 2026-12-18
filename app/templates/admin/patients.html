@@ -8,14 +8,15 @@
         <p class="text-muted">Only administrators can view all recorded entries and permanently delete patient records.</p>
     </div>
     <div class="header-actions">
-        <a href="/admin/" class="btn btn-outline">← Admin Dashboard</a>
-        <a href="/admin/questions" class="btn btn-outline">📋 Manage Questions</a>
+        <a href="/admin/" class="btn btn-outline">&larr; Admin Dashboard</a>
+        <a href="/admin/questions" class="btn btn-outline">Manage Questions</a>
     </div>
 </div>
 
 <section class="card">
     <h2>Recorded Patients ({{ patients | length }})</h2>
     {% if patients %}
+    <div class="table-wrap">
     <table class="data-table" id="admin-patients-table">
         <thead>
             <tr>
@@ -50,6 +51,7 @@
             {% endfor %}
         </tbody>
     </table>
+    </div>
     {% else %}
     <p class="text-muted">No patient records found in the database.</p>
     {% endif %}

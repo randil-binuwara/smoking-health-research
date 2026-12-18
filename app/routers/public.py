@@ -31,6 +31,12 @@ def home(request: Request, db: Session = Depends(get_db)):
     })
 
 
+@router.get("/health-effects", response_class=HTMLResponse)
+def health_effects_article(request: Request):
+    """Clinical tobacco & health evidence article sourced from CDC."""
+    return templates.TemplateResponse("public/article.html", {"request": request})
+
+
 @router.get("/api/stats/graphs")
 def graph_data(db: Session = Depends(get_db)):
     """
