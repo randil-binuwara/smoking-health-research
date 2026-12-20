@@ -24,7 +24,13 @@
     <div class="hero-visual">
         <div id="clinicalLungViewer" class="clinical-viewer-card">
             <div id="clinicalStage" class="clinical-stage" aria-label="Interactive clinical lung comparison showing healthy baseline tissue versus chronic tobacco-smoke pathology">
-                <canvas id="clinicalLungCanvas" style="width:100%;height:100%;display:block;"></canvas>
+                <img src="/static/images/lungs-clinical-healthy.jpg"
+                     alt="Healthy human lungs baseline anatomical specimen"
+                     class="clinical-img clinical-img-base">
+                <img src="/static/images/lungs-clinical-smoker.jpg"
+                     alt="Chronic smoking anthracotic lung pathology comparison"
+                     class="clinical-img clinical-img-smoker"
+                     id="clinicalSmokerLayer">
                 <div id="clinicalSplitDivider" class="clinical-divider" hidden>
                     <span class="clinical-divider-handle" aria-hidden="true">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
